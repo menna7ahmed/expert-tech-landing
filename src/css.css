@@ -112,6 +112,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
   background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.32);border-radius:10px;padding:10px 13px}
 .form-err.on{display:block}
 
+.nw{white-space:nowrap}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){

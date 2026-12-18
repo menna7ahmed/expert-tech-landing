@@ -58,7 +58,11 @@
     /* hero */
     txt('heroName', brand.name);
     txt('heroTagline', brand.tagline);
-    txt('heroLine', hero.line);
+    var bn = brand.name || 'Expert Tech';
+    var hl = esc(hero.line);
+    var nw = '<span class="nw">' + esc(bn) + '</span>';
+    var lineEl = el('heroLine');
+    if (lineEl) lineEl.innerHTML = hl.split(esc(bn)).join(nw);
     var avail = el('heroAvail');
     if (avail) avail.innerHTML = '<span class="dot"></span><span>' + esc(hero.availability) + '</span>';
     hide('heroAvail', !hero.availability);
