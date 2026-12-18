@@ -28,10 +28,26 @@
     "label": "الكورسات",
     "note": "كل الكورسات متاحة أونلاين وأوف لاين — اختار اللي يناسبك.",
     "items": [
-      { "title": "كورس الكمبيوتر من الصفر", "latin": "Computer Skills", "icon": "computer" },
-      { "title": "تحليل البيانات بـ Excel", "latin": "Data Analysis · Excel", "icon": "table" },
-      { "title": "تحليل البيانات بـ Power BI", "latin": "Data Analysis · Power BI", "icon": "chart" },
-      { "title": "تحليل البيانات بـ Python", "latin": "Data Analysis · Python", "icon": "code" }
+      {
+        "title": "كورس الكمبيوتر من الصفر",
+        "latin": "Computer Skills",
+        "icon": "computer"
+      },
+      {
+        "title": "تحليل البيانات بـ Excel",
+        "latin": "Data Analysis · Excel",
+        "icon": "table"
+      },
+      {
+        "title": "تحليل البيانات بـ Power BI",
+        "latin": "Data Analysis · Power BI",
+        "icon": "chart"
+      },
+      {
+        "title": "تحليل البيانات بـ Python",
+        "latin": "Data Analysis · Python",
+        "icon": "code"
+      }
     ]
   },
   "form": {
@@ -58,9 +74,5 @@
   },
   "follow": {
     "title": "تابعنا على فيسبوك"
-  },
-  "footer": {
-    "about": "من التعلّم للكسب · الأقصر، مصر",
-    "copyright": "Expert Tech — الأقصر، مصر"
   }
 }

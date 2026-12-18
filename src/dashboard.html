@@ -115,10 +115,10 @@
       { p: 'hero.cta', l: 'نص زرار الحجز (اللي تحت في الموبايل)' },
       { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة', type: 'textarea' }
     ]},
-    { id: 'actions', title: 'أزرار التواصل (تحت الهيرو)', fields: [
-      { p: 'actions.whatsapp', l: 'نص زرار واتساب' },
-      { p: 'actions.call', l: 'نص زرار الاتصال' },
-      { p: 'actions.facebook', l: 'نص زرار فيسبوك' }
+    { id: 'actions', title: 'أيقونات التواصل (آخر الصفحة)', fields: [
+      { p: 'actions.whatsapp', l: 'اسم أيقونة واتساب', hint: 'مش بيظهر على الشاشة — بيقراه قارئ الشاشة ولمسة مطوّلة' },
+      { p: 'actions.call', l: 'اسم أيقونة الاتصال', hint: 'مش بيظهر على الشاشة' },
+      { p: 'actions.facebook', l: 'اسم أيقونة فيسبوك', hint: 'مش بيظهر على الشاشة' }
     ]},
     { id: 'courses', title: 'قسم الكورسات (اللي بيتفتح)', fields: [
       { p: 'courses.label', l: 'عنوان الصف اللي بيتفتح' },
@@ -148,11 +148,8 @@
     ]},
     { id: 'follow', title: 'صف المتابعة (جوه الفورم)', fields: [
       { p: 'follow.title', l: 'العنوان', hint: 'الأيقونات بتتاخد من لينكات فيسبوك وإنستجرام والإيميل فوق' }
-    ]},
-    { id: 'footer', title: 'الفوتر', fields: [
-      { p: 'footer.about', l: 'السطر تحت الاسم' },
-      { p: 'footer.copyright', l: 'حقوق النشر' }
     ]}
+
   ];
 
   const ICON_OPTIONS = [

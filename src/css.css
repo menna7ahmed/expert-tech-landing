@@ -67,32 +67,18 @@ bdi{direction:ltr;unicode-bidi:isolate}
   font-size:14px;font-weight:700;color:#c9f7d9;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3)}
 .avail-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--wa);box-shadow:0 0 10px var(--wa)}
 
-/* ---------- quick action buttons ---------- */
-.quick{padding:6px 0 30px}
-.q-list{display:grid;gap:12px;max-width:620px;margin:0 auto}
-.q-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
-  border:1px solid var(--line-2);
+/* ---------- contact icons ---------- */
+.contact-row{padding:0 0 44px}
+.c-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.c-btn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:#c3cbe8;
   transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
-.q-item:hover{transform:translateY(-2px);border-color:rgba(43,124,255,.45);
-  background:linear-gradient(180deg,rgba(43,124,255,.12),rgba(255,255,255,.03));
-  box-shadow:0 18px 40px -26px rgba(43,124,255,.9)}
-.q-item .qi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;
-  background:rgba(43,124,255,.14);border:1px solid rgba(43,124,255,.3)}
-.q-item .qi svg{width:21px;height:21px;color:#9dc0ff}
-.q-item .qt{flex:1;min-width:0}
-.q-item b{display:block;font-size:16.5px;font-weight:800;line-height:1.35}
-.q-item small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
-.q-item .qa{flex:none;color:#7b84ab;transition:transform .2s ease,color .2s ease}
-.q-item .qa svg{width:18px;height:18px}
-.q-item:hover .qa{color:#cdd6ff;transform:translateX(-3px)}
-.q-item.wa{border-color:rgba(37,211,102,.34);
-  background:linear-gradient(180deg,rgba(37,211,102,.12),rgba(255,255,255,.03))}
-.q-item.wa .qi{background:rgba(37,211,102,.16);border-color:rgba(37,211,102,.36)}
-.q-item.wa .qi svg{color:#5ee79a}
-.q-item.wa:hover{border-color:rgba(37,211,102,.6);box-shadow:0 18px 40px -26px rgba(37,211,102,.85)}
-.q-item.fb .qi{background:rgba(24,119,242,.16);border-color:rgba(24,119,242,.36)}
-.q-item.fb .qi svg{color:#79b3ff}
+.c-btn svg{width:23px;height:23px}
+.c-btn:hover{transform:translateY(-2px);border-color:rgba(43,124,255,.5);background:rgba(43,124,255,.14);
+  box-shadow:0 14px 30px -20px rgba(43,124,255,.9)}
+.c-btn.wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.4);color:#5ee79a}
+.c-btn.wa:hover{border-color:rgba(37,211,102,.65);background:rgba(37,211,102,.2);box-shadow:0 14px 30px -20px rgba(37,211,102,.9)}
+.c-btn.fb{background:rgba(24,119,242,.14);border-color:rgba(24,119,242,.36);color:#79b3ff}
 
 /* ---------- sections ---------- */
 .sec-pad{padding:34px 0}
@@ -179,15 +165,6 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .social-link:hover{transform:translateY(-2px);border-color:rgba(43,124,255,.5);background:rgba(43,124,255,.14)}
 .social-link.fb{background:rgba(24,119,242,.14);border-color:rgba(24,119,242,.36);color:#79b3ff}
 
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 26px;background:rgba(3,5,16,.6)}
-.foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.foot-brand{display:flex;align-items:center;gap:12px}
-.foot-brand img{width:38px;height:38px;border-radius:50%}
-.foot-brand b{display:block;font-size:15px}
-.foot-brand span{font-size:12.5px;color:var(--muted)}
-.copy{font-size:12.5px;color:#7b84ab;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-
 /* ---------- mobile bar ---------- */
 .mbar{display:none;position:fixed;inset-inline:0;bottom:0;z-index:70;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
   background:rgba(5,8,26,.94);border-top:1px solid var(--line-2);backdrop-filter:blur(12px)}
@@ -215,13 +192,11 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 26px;back
   .brand-txt span{font-size:10px;letter-spacing:1.2px}
   .hero{padding:38px 0 30px}
   .hero-logo{width:88px;height:88px;margin-bottom:18px}
-  .q-item{padding:12px 14px;gap:12px;border-radius:16px}
-  .q-item .qi{width:40px;height:40px;border-radius:12px}
-  .q-item b{font-size:15.5px}
   .acc-btn{padding:13px 14px;gap:12px}
   .acc-body{padding:2px 14px 14px}
   .form-wrap{padding:0 17px}
   .form-card{padding:22px 18px;border-radius:20px}
   .mbar{display:flex}
-  .foot{gap:12px}
+  .contact-row{padding:0 0 34px}
+  .c-btn{width:52px;height:52px}
 }

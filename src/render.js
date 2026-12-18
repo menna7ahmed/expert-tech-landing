@@ -11,7 +11,6 @@
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     chat: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
-    left: '<path d="M15 6l-6 6 6 6"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
   };
@@ -33,9 +32,6 @@
   function fmt(tpl, vars) {
     return String(tpl || '').replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : ''; });
   }
-  function bare(url) {
-    return String(url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-  }
 
   var current = null;
   function wa(msg) {
@@ -47,20 +43,12 @@
   function txt(id, v) { var n = el(id); if (n) n.textContent = v == null ? '' : v; }
   function hide(id, yes) { var n = el(id); if (n) n.classList.toggle('is-hidden', !!yes); }
 
-  function qRow(kind, href, label, sub, icon, extra) {
-    return '<a class="q-item ' + kind + '" href="' + esc(href) + '"' + (extra || '') + '>' +
-      '<span class="qi">' + icon + '</span>' +
-      '<span class="qt"><b>' + esc(label) + '</b>' + (sub ? '<small><bdi>' + esc(sub) + '</bdi></small>' : '') + '</span>' +
-      '<span class="qa">' + svg(I.left) + '</span>' +
-    '</a>';
-  }
-
   function render(d) {
     if (!d) return;
     current = d;
     var brand = d.brand || {}, c = d.contact || {}, hero = d.hero || {},
         act = d.actions || {}, co = d.courses || {}, f = d.form || {},
-        fol = d.follow || {}, foot = d.footer || {};
+        fol = d.follow || {};
 
     document.querySelectorAll('[data-logo]').forEach(function (img) {
       if (brand.logo) img.setAttribute('src', brand.logo);
@@ -80,14 +68,15 @@
     if (avail) avail.innerHTML = '<span class="dot"></span><span>' + esc(hero.availability) + '</span>';
     hide('heroAvail', !hero.availability);
 
-    /* action buttons: whatsapp, call, facebook */
-    var rows = [];
-    rows.push(qRow('wa', wa(hero.waMessage), act.whatsapp || 'واتساب', c.whatsappDisplay, svg(WA, true),
-      ' target="_blank" rel="noopener"'));
-    if (c.phone) rows.push(qRow('tel', 'tel:' + digits(c.phone), act.call || 'اتصل بينا', c.phoneDisplay, svg(I.phone)));
-    if (c.facebook) rows.push(qRow('fb', c.facebook, act.facebook || 'فيسبوك', bare(c.facebook), svg(FB, true),
-      ' target="_blank" rel="noopener"'));
-    set('actionList', rows.join(''));
+    /* contact icons: whatsapp, phone, facebook */
+    var icons = [];
+    icons.push('<a class="c-btn wa" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener"' +
+      ' aria-label="' + esc(act.whatsapp || 'واتساب') + '" title="' + esc(act.whatsapp || 'واتساب') + '">' + svg(WA, true) + '</a>');
+    if (c.phone) icons.push('<a class="c-btn tel" href="tel:' + digits(c.phone) + '"' +
+      ' aria-label="' + esc(act.call || 'اتصل بينا') + '" title="' + esc(act.call || 'اتصل بينا') + '">' + svg(I.phone) + '</a>');
+    if (c.facebook) icons.push('<a class="c-btn fb" href="' + esc(c.facebook) + '" target="_blank" rel="noopener"' +
+      ' aria-label="' + esc(act.facebook || 'فيسبوك') + '" title="' + esc(act.facebook || 'فيسبوك') + '">' + svg(FB, true) + '</a>');
+    set('contactIcons', icons.join(''));
 
     /* courses accordion */
     txt('coursesLabel', co.label || 'الكورسات');
@@ -135,12 +124,6 @@
     set('socialLinks', social.join(''));
     txt('followTitle', fol.title);
     hide('followBox', !social.length && !fol.title);
-
-    /* footer */
-    txt('footName', brand.name);
-    txt('footAbout', foot.about);
-    txt('footCopyright', '© ' + new Date().getFullYear() + ' ' + (foot.copyright || ''));
-    txt('footTagline', brand.tagline);
 
     /* mobile bar */
     set('mobileBar',
@@ -217,6 +200,10 @@
       n.style.transitionDelay = (Math.min(i, 6) * 60) + 'ms';
       io.observe(n);
     });
+    /* safety net: never leave a section invisible if the observer never fires */
+    setTimeout(function () {
+      document.querySelectorAll('.rv').forEach(function (n) { n.classList.add('in'); });
+    }, 1400);
   }
 
   document.addEventListener('submit', function (ev) {
