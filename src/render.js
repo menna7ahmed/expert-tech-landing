@@ -3,6 +3,11 @@
   'use strict';
 
   var I = {
+    computer: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/>',
+    gauge: '<path d="M12 14l4-4"/><path d="M3.6 18a9 9 0 1 1 16.8 0"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    megaphone: '<path d="M3 10v4h3l6 4V6L6 10H3z"/><path d="M16 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
   };
@@ -68,6 +73,20 @@
       ' aria-label="' + esc(act.facebook || 'فيسبوك') + '" title="' + esc(act.facebook || 'فيسبوك') + '">' + svg(FB, true) + '</a>');
     set('contactIcons', icons.join(''));
 
+    /* courses */
+    var co = d.courses || {};
+    txt('coursesHeading', co.heading);
+    txt('coursesNote', co.note);
+    hide('coursesNote', !co.note);
+    var items = Array.isArray(co.items) ? co.items : [];
+    set('coursesGrid', items.map(function (it, i) {
+      return '<article class="course" style="--i:' + i + '">' +
+        '<span class="c-ico" aria-hidden="true">' + svg(I[it.icon] || I.computer) + '</span>' +
+        '<h3>' + esc(it.title) + '</h3>' +
+        (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
+      '</article>';
+    }).join(''));
+
     /* form */
     txt('formHeading', f.heading);
     txt('formIntro', f.intro);
@@ -80,9 +99,8 @@
     if (nameIn) nameIn.setAttribute('placeholder', f.placeholderName || '');
     if (phoneIn) phoneIn.setAttribute('placeholder', f.placeholderPhone || '');
     if (noteIn) noteIn.setAttribute('placeholder', f.placeholderNote || '');
-    var options = Array.isArray(f.courseOptions) ? f.courseOptions : [];
     set('fCourse', '<option value="">' + esc(f.selectPlaceholder) + '</option>' +
-      options.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') +
+      items.map(function (it) { return '<option>' + esc(it.title) + '</option>'; }).join('') +
       (f.unsure ? '<option>' + esc(f.unsure) + '</option>' : ''));
     var submit = el('formSubmit');
     if (submit) submit.innerHTML = svg(WA, true) + esc(f.submit);
@@ -141,6 +159,14 @@
     var url = wa(lines.join('\n'));
     var w = window.open(url, '_blank');
     if (!w) window.location.href = url;
+  });
+
+  document.addEventListener('mousemove', function (ev) {
+    var card = ev.target.closest ? ev.target.closest('.course') : null;
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', Math.round(ev.clientX - r.left) + 'px');
+    card.style.setProperty('--my', Math.round(ev.clientY - r.top) + 'px');
   });
 
   window.addEventListener('message', function (e) {
