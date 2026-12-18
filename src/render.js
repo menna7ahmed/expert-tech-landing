@@ -3,13 +3,6 @@
   'use strict';
 
   var I = {
-    computer: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/>',
-    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-    code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
-    check: '<path d="M20 6L9 17l-5-5"/>',
-    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
-    chat: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
   };
@@ -45,7 +38,7 @@
     if (!d) return;
     current = d;
     var brand = d.brand || {}, c = d.contact || {}, hero = d.hero || {},
-        act = d.actions || {}, co = d.courses || {}, f = d.form || {};
+        act = d.actions || {}, f = d.form || {};
 
     document.querySelectorAll('[data-logo]').forEach(function (img) {
       if (brand.logo) img.setAttribute('src', brand.logo);
@@ -53,7 +46,7 @@
     });
     txt('brandName', brand.name);
     txt('brandTag', brand.tagline);
-    document.title = (brand.name || 'Expert Tech') + ' — كورسات كمبيوتر وتحليل بيانات في الأقصر';
+    document.title = (brand.name || 'Expert Tech') + ' — كورسات البرمجة والتحول الرقمي وتحليل البيانات في الأقصر';
     var ogt = document.querySelector('meta[property="og:title"]');
     if (ogt) ogt.setAttribute('content', (brand.name || '') + ' — ' + (brand.tagline || ''));
 
@@ -75,21 +68,6 @@
       ' aria-label="' + esc(act.facebook || 'فيسبوك') + '" title="' + esc(act.facebook || 'فيسبوك') + '">' + svg(FB, true) + '</a>');
     set('contactIcons', icons.join(''));
 
-    /* courses accordion */
-    txt('coursesLabel', co.label || 'الكورسات');
-    var items = co.items || [];
-    txt('coursesCount', items.length ? items.length + ' كورسات' : '');
-    txt('coursesNote', co.note);
-    hide('coursesNote', !co.note);
-    set('coursesGrid', items.map(function (it) {
-      return '<article class="card course">' +
-        '<span class="halo" aria-hidden="true"></span>' +
-        '<div class="c-ico">' + svg(I[it.icon] || I.computer) + '</div>' +
-        '<h3>' + esc(it.title) + '</h3>' +
-        (it.latin ? '<div class="latin">' + esc(it.latin) + '</div>' : '') +
-      '</article>';
-    }).join(''));
-
     /* form */
     txt('formHeading', f.heading);
     txt('formIntro', f.intro);
@@ -102,8 +80,9 @@
     if (nameIn) nameIn.setAttribute('placeholder', f.placeholderName || '');
     if (phoneIn) phoneIn.setAttribute('placeholder', f.placeholderPhone || '');
     if (noteIn) noteIn.setAttribute('placeholder', f.placeholderNote || '');
+    var options = Array.isArray(f.courseOptions) ? f.courseOptions : [];
     set('fCourse', '<option value="">' + esc(f.selectPlaceholder) + '</option>' +
-      items.map(function (it) { return '<option>' + esc(it.title) + '</option>'; }).join('') +
+      options.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') +
       (f.unsure ? '<option>' + esc(f.unsure) + '</option>' : ''));
     var submit = el('formSubmit');
     if (submit) submit.innerHTML = svg(WA, true) + esc(f.submit);
@@ -113,63 +92,7 @@
       noteBox.classList.toggle('is-hidden', !f.note);
     }
 
-    /* mobile bar */
-    set('mobileBar',
-      '<a class="btn btn-wa" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">' + esc(act.whatsapp || 'واتساب') + '</a>' +
-      '<a class="btn btn-primary" href="#register">' + esc(hero.cta || 'احجز مكانك') + '</a>');
-
-    syncAccordion();
     reveal();
-  }
-
-  /* ---------- courses accordion ---------- */
-  function accNodes() { return { box: el('accCourses'), btn: el('accBtn'), panel: el('accPanel') }; }
-
-  function reducedMotion() {
-    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
-
-  function setAccordion(open) {
-    var n = accNodes();
-    if (!n.box || !n.btn) return;
-    n.box.classList.toggle('open', !!open);
-    n.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var panel = n.panel, inner = panel && panel.firstElementChild;
-    if (!panel || !inner) return;
-    if (reducedMotion()) { panel.style.transition = 'none'; }
-    if (open) {
-      panel.style.height = inner.scrollHeight + 'px';
-    } else {
-      if (!panel.style.height) void panel.offsetHeight;
-      panel.style.height = '0px';
-    }
-  }
-
-  function syncAccordion() {
-    var n = accNodes();
-    if (!n.box) return;
-    setAccordion(n.box.classList.contains('open'));
-  }
-
-  function remeasure() {
-    var n = accNodes();
-    if (!n.box || !n.box.classList.contains('open') || !n.panel) return;
-    var inner = n.panel.firstElementChild;
-    if (inner) n.panel.style.height = inner.scrollHeight + 'px';
-  }
-
-  function initAccordion() {
-    var n = accNodes();
-    if (!n.btn) return;
-    n.btn.addEventListener('click', function () {
-      setAccordion(!n.box.classList.contains('open'));
-    });
-    window.addEventListener('resize', remeasure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
-    if (location.hash === '#courses') setAccordion(true);
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#courses') setAccordion(true);
-    });
   }
 
   function reveal() {
@@ -226,7 +149,6 @@
   });
 
   function boot() {
-    initAccordion();
     var isPreview = /(\?|&)preview=1/.test(location.search);
     render(window.ET_DATA_FALLBACK || {});
     if (isPreview) {
@@ -246,5 +168,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.ET = { render: render, setAccordion: setAccordion, get data() { return current; } };
+  window.ET = { render: render, get data() { return current; } };
 })();

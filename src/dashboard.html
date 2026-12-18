@@ -112,7 +112,6 @@
     { id: 'hero', title: 'أول الشاشة', fields: [
       { p: 'hero.line', l: 'السطر تحت اسم الأكاديمية' },
       { p: 'hero.availability', l: 'سطر الأونلاين والأوف لاين' },
-      { p: 'hero.cta', l: 'نص زرار الحجز (اللي تحت في الموبايل)' },
       { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة', type: 'textarea' }
     ]},
     { id: 'actions', title: 'أيقونات التواصل (آخر الصفحة)', fields: [
@@ -120,16 +119,13 @@
       { p: 'actions.call', l: 'اسم أيقونة الاتصال', hint: 'مش بيظهر على الشاشة' },
       { p: 'actions.facebook', l: 'اسم أيقونة فيسبوك', hint: 'مش بيظهر على الشاشة' }
     ]},
-    { id: 'courses', title: 'قسم الكورسات (اللي بيتفتح)', fields: [
-      { p: 'courses.label', l: 'عنوان الصف اللي بيتفتح' },
-      { p: 'courses.note', l: 'السطر اللي جوه بعد ما يتفتح', type: 'textarea' }
-    ]},
     { id: 'form', title: 'فورم الحجز', fields: [
       { p: 'form.heading', l: 'عنوان الفورم' },
       { p: 'form.intro', l: 'الوصف', type: 'textarea' },
       { p: 'form.nameLabel', l: 'اسم خانة الاسم' },
       { p: 'form.phoneLabel', l: 'اسم خانة الموبايل' },
       { p: 'form.courseLabel', l: 'اسم خانة الكورس' },
+      { p: 'form.courseOptions', l: 'اختيارات قايمة الكورسات', type: 'list', hint: 'كل اختيار في سطر — دي اللي بتظهر جوه قايمة الفورم' },
       { p: 'form.noteLabel', l: 'اسم خانة الملاحظات' },
       { p: 'form.noteOptional', l: 'كلمة (اختياري)' },
       { p: 'form.placeholderName', l: 'النص الرمادي في خانة الاسم' },
@@ -146,11 +142,6 @@
       { p: 'form.waNote', l: 'سطر الملاحظة', hint: '{note}' },
       { p: 'form.waFrom', l: 'آخر سطر في الرسالة' }
     ]}
-  ];
-
-  const ICON_OPTIONS = [
-    ['computer', 'كمبيوتر'], ['table', 'جدول'], ['chart', 'رسم بياني'], ['code', 'كود'],
-    ['check', 'صح'], ['pin', 'مكان'], ['chat', 'محادثة'], ['star', 'نجمة'], ['screen', 'شاشة'], ['project', 'مشروع']
   ];
 
   function fieldHTML(f) {
@@ -171,34 +162,11 @@
       (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
   }
 
-  function row(label, kind, i, key, hint) {
-    return '<div class="f"><label>' + esc(label) + '</label><input type="text" dir="auto" data-item="' + kind + '" data-i="' + i +
-      '" data-key="' + key + '" value="' + esc(get(kind + '.items.' + i + '.' + key) || '') + '">' +
-      (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
-  }
-
-  function itemsHTML(kind) {
-    const list = (get(kind + '.items') || []);
-    let out = '<div class="grp"><h3><i></i>أسماء الكورسات (الكروت)</h3>';
-    list.forEach((it, i) => {
-      out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || '') + '</b>' +
-        '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
-      out += row('اسم الكورس', kind, i, 'title') + row('السطر اللاتيني (اختياري)', kind, i, 'latin') +
-        '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
-        ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
-        '</select></div>';
-      out += '</div>';
-    });
-    out += '<button class="mini" data-add="' + kind + '">+ إضافة</button></div>';
-    return out;
-  }
-
   function renderForm() {
     let html = '';
     GROUPS.forEach(g => {
       html += '<div class="grp" id="grp-' + g.id + '"><h3><i></i>' + esc(g.title) + '</h3>' +
         g.fields.map(fieldHTML).join('') + '</div>';
-      if (g.id === 'courses') html += itemsHTML('courses');
     });
     $('form').innerHTML = html;
     $('chips').innerHTML = GROUPS.map(g => '<button class="chip" data-goto="grp-' + g.id + '">' + esc(g.title) + '</button>').join('');
@@ -248,23 +216,6 @@
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-goto]');
     if (g) { const n = $(g.dataset.goto); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    const add = e.target.closest('[data-add]');
-    if (add) {
-      const kind = add.dataset.add;
-      const blank = { title: 'كورس جديد', latin: '', icon: 'computer' };
-      data[kind].items = data[kind].items || [];
-      data[kind].items.push(blank);
-      renderForm(); schedulePreview(); saveDraft();
-      return;
-    }
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      const kind = del.dataset.del, i = Number(del.dataset.i);
-      if (confirm('تحذفي العنصر ده من الصفحة؟')) {
-        data[kind].items.splice(i, 1);
-        renderForm(); schedulePreview(); saveDraft();
-      }
-    }
   });
 
   $('btnDownload').addEventListener('click', () => {
