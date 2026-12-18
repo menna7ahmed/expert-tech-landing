@@ -14,9 +14,8 @@
     "email": ""
   },
   "hero": {
-    "line": "كورسات كمبيوتر وتحليل بيانات في الأقصر",
+    "line": "كورسات البرمجة والتحول الرقمي وتحليل البيانات في الأقصر",
     "availability": "الكورسات متاحة أونلاين وأوف لاين",
-    "cta": "احجز مكانك",
     "waMessage": "مرحبًا Expert Tech، عايز أعرف تفاصيل الكورسات والمواعيد."
   },
   "actions": {
@@ -24,38 +23,18 @@
     "call": "اتصل بينا",
     "facebook": "فيسبوك"
   },
-  "courses": {
-    "label": "الكورسات",
-    "note": "كل الكورسات متاحة أونلاين وأوف لاين — اختار اللي يناسبك.",
-    "items": [
-      {
-        "title": "كورس الكمبيوتر من الصفر",
-        "latin": "Computer Skills",
-        "icon": "computer"
-      },
-      {
-        "title": "تحليل البيانات بـ Excel",
-        "latin": "Data Analysis · Excel",
-        "icon": "table"
-      },
-      {
-        "title": "تحليل البيانات بـ Power BI",
-        "latin": "Data Analysis · Power BI",
-        "icon": "chart"
-      },
-      {
-        "title": "تحليل البيانات بـ Python",
-        "latin": "Data Analysis · Python",
-        "icon": "code"
-      }
-    ]
-  },
   "form": {
     "heading": "احجز مكانك",
     "intro": "املا البيانات وهنبعتلك على واتساب بالمواعيد وعدد المحاضرات.",
     "nameLabel": "الاسم",
     "phoneLabel": "رقم الموبايل / واتساب",
     "courseLabel": "الكورس اللي مهتم بيه",
+    "courseOptions": [
+      "كورس الكمبيوتر من الصفر",
+      "تحليل البيانات بـ Excel",
+      "تحليل البيانات بـ Power BI",
+      "تحليل البيانات بـ Python"
+    ],
     "noteLabel": "حاجة تحب تقولها؟",
     "noteOptional": "(اختياري)",
     "placeholderName": "اسمك بالكامل",
