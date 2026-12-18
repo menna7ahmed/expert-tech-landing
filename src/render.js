@@ -11,13 +11,13 @@
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     chat: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
-    arrow: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    left: '<path d="M15 6l-6 6 6 6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
   };
   var WA = '<path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.3-.7.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.3-.6-.5z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/>';
   var FB = '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/>';
+  var IG = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>';
 
   function svg(paths, filled) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" ' +
@@ -33,6 +33,9 @@
   function fmt(tpl, vars) {
     return String(tpl || '').replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : ''; });
   }
+  function bare(url) {
+    return String(url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  }
 
   var current = null;
   function wa(msg) {
@@ -44,11 +47,20 @@
   function txt(id, v) { var n = el(id); if (n) n.textContent = v == null ? '' : v; }
   function hide(id, yes) { var n = el(id); if (n) n.classList.toggle('is-hidden', !!yes); }
 
+  function qRow(kind, href, label, sub, icon, extra) {
+    return '<a class="q-item ' + kind + '" href="' + esc(href) + '"' + (extra || '') + '>' +
+      '<span class="qi">' + icon + '</span>' +
+      '<span class="qt"><b>' + esc(label) + '</b>' + (sub ? '<small><bdi>' + esc(sub) + '</bdi></small>' : '') + '</span>' +
+      '<span class="qa">' + svg(I.left) + '</span>' +
+    '</a>';
+  }
+
   function render(d) {
     if (!d) return;
     current = d;
     var brand = d.brand || {}, c = d.contact || {}, hero = d.hero || {},
-        co = d.courses || {}, f = d.form || {}, cs = d.contactSection || {}, foot = d.footer || {};
+        act = d.actions || {}, co = d.courses || {}, f = d.form || {},
+        fol = d.follow || {}, foot = d.footer || {};
 
     document.querySelectorAll('[data-logo]').forEach(function (img) {
       if (brand.logo) img.setAttribute('src', brand.logo);
@@ -56,13 +68,9 @@
     });
     txt('brandName', brand.name);
     txt('brandTag', brand.tagline);
-    txt('brandNameM', brand.name);
     document.title = (brand.name || 'Expert Tech') + ' — كورسات كمبيوتر وتحليل بيانات في الأقصر';
     var ogt = document.querySelector('meta[property="og:title"]');
     if (ogt) ogt.setAttribute('content', (brand.name || '') + ' — ' + (brand.tagline || ''));
-
-    var headerWa = el('headerWa');
-    if (headerWa) headerWa.setAttribute('href', wa(hero.waMessage));
 
     /* hero */
     txt('heroName', brand.name);
@@ -71,22 +79,28 @@
     var avail = el('heroAvail');
     if (avail) avail.innerHTML = '<span class="dot"></span><span>' + esc(hero.availability) + '</span>';
     hide('heroAvail', !hero.availability);
-    set('heroCtas',
-      '<a class="btn btn-primary" href="#register">' + esc(hero.cta) + svg(I.arrow) + '</a>' +
-      '<a class="btn btn-wa" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">' + svg(WA, true) + 'واتساب</a>');
 
-    /* courses */
-    txt('coursesEyebrow', co.eyebrow);
-    txt('coursesHeading', co.heading);
+    /* action buttons: whatsapp, call, facebook */
+    var rows = [];
+    rows.push(qRow('wa', wa(hero.waMessage), act.whatsapp || 'واتساب', c.whatsappDisplay, svg(WA, true),
+      ' target="_blank" rel="noopener"'));
+    if (c.phone) rows.push(qRow('tel', 'tel:' + digits(c.phone), act.call || 'اتصل بينا', c.phoneDisplay, svg(I.phone)));
+    if (c.facebook) rows.push(qRow('fb', c.facebook, act.facebook || 'فيسبوك', bare(c.facebook), svg(FB, true),
+      ' target="_blank" rel="noopener"'));
+    set('actionList', rows.join(''));
+
+    /* courses accordion */
+    txt('coursesLabel', co.label || 'الكورسات');
+    var items = co.items || [];
+    txt('coursesCount', items.length ? items.length + ' كورسات' : '');
     txt('coursesNote', co.note);
     hide('coursesNote', !co.note);
-    set('coursesGrid', (co.items || []).map(function (it) {
+    set('coursesGrid', items.map(function (it) {
       return '<article class="card course">' +
         '<span class="halo" aria-hidden="true"></span>' +
         '<div class="c-ico">' + svg(I[it.icon] || I.computer) + '</div>' +
         '<h3>' + esc(it.title) + '</h3>' +
         (it.latin ? '<div class="latin">' + esc(it.latin) + '</div>' : '') +
-        (co.availability ? '<div class="avail"><span class="dot"></span>' + esc(co.availability) + '</div>' : '') +
       '</article>';
     }).join(''));
 
@@ -103,7 +117,7 @@
     if (phoneIn) phoneIn.setAttribute('placeholder', f.placeholderPhone || '');
     if (noteIn) noteIn.setAttribute('placeholder', f.placeholderNote || '');
     set('fCourse', '<option value="">' + esc(f.selectPlaceholder) + '</option>' +
-      (co.items || []).map(function (it) { return '<option>' + esc(it.title) + '</option>'; }).join('') +
+      items.map(function (it) { return '<option>' + esc(it.title) + '</option>'; }).join('') +
       (f.unsure ? '<option>' + esc(f.unsure) + '</option>' : ''));
     var submit = el('formSubmit');
     if (submit) submit.innerHTML = svg(WA, true) + esc(f.submit);
@@ -113,42 +127,78 @@
       noteBox.classList.toggle('is-hidden', !f.note);
     }
 
-    /* contact */
-    txt('contactEyebrow', cs.eyebrow);
-    txt('contactHeading', cs.heading);
-    txt('contactIntro', cs.intro);
-    var items = [];
-    items.push('<a class="contact-item" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">' +
-      '<span class="ci wa">' + svg(WA, true) + '</span><span><b>واتساب</b><small><bdi>' + esc(c.whatsappDisplay) + '</bdi></small></span></a>');
-    items.push('<a class="contact-item" href="tel:' + esc(c.phone) + '">' +
-      '<span class="ci">' + svg(I.phone) + '</span><span><b>اتصل بنا</b><small><bdi>' + esc(c.phoneDisplay) + '</bdi></small></span></a>');
-    if (c.facebook) items.push('<a class="contact-item" href="' + esc(c.facebook) + '" target="_blank" rel="noopener">' +
-      '<span class="ci fb">' + svg(FB, true) + '</span><span><b>فيسبوك</b><small><bdi>' + esc(String(c.facebook).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></small></span></a>');
-    if (c.instagram) items.push('<a class="contact-item" href="' + esc(c.instagram) + '" target="_blank" rel="noopener">' +
-      '<span class="ci">' + svg(I.chat) + '</span><span><b>إنستجرام</b><small><bdi>' + esc(String(c.instagram).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</bdi></small></span></a>');
-    if (c.email) items.push('<a class="contact-item" href="mailto:' + esc(c.email) + '">' +
-      '<span class="ci">' + svg(I.info) + '</span><span><b>إيميل</b><small><bdi>' + esc(c.email) + '</bdi></small></span></a>');
-    set('contactList', items.join(''));
+    /* follow row */
+    var social = [];
+    if (c.facebook) social.push('<a class="social-link fb" href="' + esc(c.facebook) + '" target="_blank" rel="noopener" aria-label="فيسبوك">' + svg(FB, true) + '</a>');
+    if (c.instagram) social.push('<a class="social-link" href="' + esc(c.instagram) + '" target="_blank" rel="noopener" aria-label="إنستجرام">' + svg(IG) + '</a>');
+    if (c.email) social.push('<a class="social-link" href="mailto:' + esc(c.email) + '" aria-label="إيميل">' + svg(I.mail) + '</a>');
+    set('socialLinks', social.join(''));
+    txt('followTitle', fol.title);
+    hide('followBox', !social.length && !fol.title);
 
     /* footer */
     txt('footName', brand.name);
     txt('footAbout', foot.about);
     txt('footCopyright', '© ' + new Date().getFullYear() + ' ' + (foot.copyright || ''));
     txt('footTagline', brand.tagline);
-    var links = ['<a href="#courses">الكورسات</a>', '<a href="#register">احجز مكانك</a>',
-      '<a href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">واتساب</a>'];
-    if (c.facebook) links.push('<a href="' + esc(c.facebook) + '" target="_blank" rel="noopener">فيسبوك</a>');
-    set('footLinks', links.join(''));
 
-    /* mobile bar + menu */
+    /* mobile bar */
     set('mobileBar',
-      '<a class="btn btn-wa" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">واتساب</a>' +
-      '<a class="btn btn-primary" href="#register">' + esc(hero.cta) + '</a>');
-    set('mnavLinks', '<a href="#courses">الكورسات</a><a href="#register">' + esc(hero.cta) + '</a>' +
-      '<a href="#contact">تواصل معنا</a>' +
-      '<a class="btn btn-wa" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">واتساب</a>');
+      '<a class="btn btn-wa" href="' + esc(wa(hero.waMessage)) + '" target="_blank" rel="noopener">' + esc(act.whatsapp || 'واتساب') + '</a>' +
+      '<a class="btn btn-primary" href="#register">' + esc(hero.cta || 'احجز مكانك') + '</a>');
 
+    syncAccordion();
     reveal();
+  }
+
+  /* ---------- courses accordion ---------- */
+  function accNodes() { return { box: el('accCourses'), btn: el('accBtn'), panel: el('accPanel') }; }
+
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function setAccordion(open) {
+    var n = accNodes();
+    if (!n.box || !n.btn) return;
+    n.box.classList.toggle('open', !!open);
+    n.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var panel = n.panel, inner = panel && panel.firstElementChild;
+    if (!panel || !inner) return;
+    if (reducedMotion()) { panel.style.transition = 'none'; }
+    if (open) {
+      panel.style.height = inner.scrollHeight + 'px';
+    } else {
+      if (!panel.style.height) void panel.offsetHeight;
+      panel.style.height = '0px';
+    }
+  }
+
+  function syncAccordion() {
+    var n = accNodes();
+    if (!n.box) return;
+    setAccordion(n.box.classList.contains('open'));
+  }
+
+  function remeasure() {
+    var n = accNodes();
+    if (!n.box || !n.box.classList.contains('open') || !n.panel) return;
+    var inner = n.panel.firstElementChild;
+    if (inner) n.panel.style.height = inner.scrollHeight + 'px';
+  }
+
+  function initAccordion() {
+    var n = accNodes();
+    if (!n.btn) return;
+    n.btn.addEventListener('click', function () {
+      setAccordion(!n.box.classList.contains('open'));
+    });
+    window.addEventListener('resize', remeasure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+    if (location.hash === '#courses') setAccordion(true);
+    window.addEventListener('hashchange', function () {
+      if (location.hash === '#courses') setAccordion(true);
+    });
   }
 
   function reveal() {
@@ -195,21 +245,13 @@
     if (!w) window.location.href = url;
   });
 
-  document.addEventListener('click', function (ev) {
-    var t = ev.target.closest ? ev.target.closest('#menuBtn, #mnavClose, #mnavLinks a') : null;
-    if (!t) return;
-    var panel = el('mnav');
-    if (!panel) return;
-    if (t.id === 'menuBtn') { panel.classList.add('on'); document.body.style.overflow = 'hidden'; }
-    else { panel.classList.remove('on'); document.body.style.overflow = ''; }
-  });
-
   window.addEventListener('message', function (e) {
     var m = e.data;
     if (m && m.type === 'et-data' && m.data) render(m.data);
   });
 
   function boot() {
+    initAccordion();
     var isPreview = /(\?|&)preview=1/.test(location.search);
     render(window.ET_DATA_FALLBACK || {});
     if (isPreview) {
@@ -229,5 +271,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.ET = { render: render, get data() { return current; } };
+  window.ET = { render: render, setAccordion: setAccordion, get data() { return current; } };
 })();

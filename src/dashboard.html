@@ -100,26 +100,29 @@
       { p: 'brand.tagline', l: 'السطر اللي تحت اللوجو (التاجلاين)', hint: 'بيظهر في الهيدر والفوتر' },
       { p: 'brand.logo', l: 'مسار ملف اللوجو', hint: 'غيّريه لو رفعتي لوجو جديد بنفس الاسم' }
     ]},
-    { id: 'contact', title: 'الأرقام والتواصل', fields: [
+    { id: 'contact', title: 'الأرقام واللينكات', fields: [
       { p: 'contact.whatsapp', l: 'رقم الواتساب بالأرقام الدولية بدون +', hint: 'مثال: 201151744228 — كل أزرار الواتساب بتتبني من الرقم ده' },
-      { p: 'contact.whatsappDisplay', l: 'رقم الواتساب كما يظهر للزائر' },
+      { p: 'contact.whatsappDisplay', l: 'الرقم اللي بيظهر تحت زرار واتساب' },
       { p: 'contact.phone', l: 'رقم الاتصال (لينك tel)' },
-      { p: 'contact.phoneDisplay', l: 'رقم الاتصال كما يظهر' },
-      { p: 'contact.facebook', l: 'لينك فيسبوك', type: 'url', hint: 'سيبه فاضي ومش هيظهر' },
-      { p: 'contact.instagram', l: 'لينك إنستجرام', type: 'url' },
+      { p: 'contact.phoneDisplay', l: 'الرقم اللي بيظهر تحت زرار الاتصال' },
+      { p: 'contact.facebook', l: 'لينك فيسبوك', type: 'url', hint: 'بيستخدم في زرار فيسبوك وصف المتابعة — سيبه فاضي ومش هيظهر' },
+      { p: 'contact.instagram', l: 'لينك إنستجرام', type: 'url', hint: 'فاضي = مش بيظهر' },
       { p: 'contact.email', l: 'إيميل', hint: 'فاضي = مش بيظهر' }
     ]},
     { id: 'hero', title: 'أول الشاشة', fields: [
       { p: 'hero.line', l: 'السطر تحت اسم الأكاديمية' },
       { p: 'hero.availability', l: 'سطر الأونلاين والأوف لاين' },
-      { p: 'hero.cta', l: 'نص زرار الحجز' },
+      { p: 'hero.cta', l: 'نص زرار الحجز (اللي تحت في الموبايل)' },
       { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة', type: 'textarea' }
     ]},
-    { id: 'courses', title: 'الكورسات — العنوان والوصف', fields: [
-      { p: 'courses.eyebrow', l: 'السطر الصغير' },
-      { p: 'courses.heading', l: 'العنوان' },
-      { p: 'courses.note', l: 'السطر تحت العنوان', type: 'textarea' },
-      { p: 'courses.availability', l: 'الكلام اللي على كل كارت (أونلاين وأوف لاين)' }
+    { id: 'actions', title: 'أزرار التواصل (تحت الهيرو)', fields: [
+      { p: 'actions.whatsapp', l: 'نص زرار واتساب' },
+      { p: 'actions.call', l: 'نص زرار الاتصال' },
+      { p: 'actions.facebook', l: 'نص زرار فيسبوك' }
+    ]},
+    { id: 'courses', title: 'قسم الكورسات (اللي بيتفتح)', fields: [
+      { p: 'courses.label', l: 'عنوان الصف اللي بيتفتح' },
+      { p: 'courses.note', l: 'السطر اللي جوه بعد ما يتفتح', type: 'textarea' }
     ]},
     { id: 'form', title: 'فورم الحجز', fields: [
       { p: 'form.heading', l: 'عنوان الفورم' },
@@ -143,10 +146,8 @@
       { p: 'form.waNote', l: 'سطر الملاحظة', hint: '{note}' },
       { p: 'form.waFrom', l: 'آخر سطر في الرسالة' }
     ]},
-    { id: 'contactSection', title: 'قسم التواصل', fields: [
-      { p: 'contactSection.eyebrow', l: 'السطر الصغير' },
-      { p: 'contactSection.heading', l: 'العنوان' },
-      { p: 'contactSection.intro', l: 'الوصف', type: 'textarea' }
+    { id: 'follow', title: 'صف المتابعة (جوه الفورم)', fields: [
+      { p: 'follow.title', l: 'العنوان', hint: 'الأيقونات بتتاخد من لينكات فيسبوك وإنستجرام والإيميل فوق' }
     ]},
     { id: 'footer', title: 'الفوتر', fields: [
       { p: 'footer.about', l: 'السطر تحت الاسم' },
@@ -185,29 +186,14 @@
 
   function itemsHTML(kind) {
     const list = (get(kind + '.items') || []);
-    const label = kind === 'courses' ? 'الكروت (كورسات)' : kind === 'why' ? 'النقط (ليه إحنا)' : kind === 'how' ? 'الخطوات' : 'الأسئلة';
-    let out = '<div class="grp"><h3><i></i>' + label + '</h3>';
+    let out = '<div class="grp"><h3><i></i>أسماء الكورسات (الكروت)</h3>';
     list.forEach((it, i) => {
-      out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || it.q || '') + '</b>' +
+      out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || '') + '</b>' +
         '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
-      if (kind === 'courses') {
-        out += row('اسم الكورس', kind, i, 'title') + row('السطر اللاتيني (اختياري)', kind, i, 'latin') +
-          '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
-          ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
-          '</select></div>';
-      } else if (kind === 'why') {
-        out += row('العنوان', kind, i, 'title') +
-          '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
-          ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
-          '</select></div>' +
-          '<div class="f"><label>النص</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="text">' + esc(it.text || '') + '</textarea></div>';
-      } else if (kind === 'how') {
-        out += row('العنوان', kind, i, 'title') +
-          '<div class="f"><label>النص</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="text">' + esc(it.text || '') + '</textarea></div>';
-      } else {
-        out += row('السؤال', kind, i, 'q') +
-          '<div class="f"><label>الإجابة</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="a">' + esc(it.a || '') + '</textarea></div>';
-      }
+      out += row('اسم الكورس', kind, i, 'title') + row('السطر اللاتيني (اختياري)', kind, i, 'latin') +
+        '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
+        ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+        '</select></div>';
       out += '</div>';
     });
     out += '<button class="mini" data-add="' + kind + '">+ إضافة</button></div>';

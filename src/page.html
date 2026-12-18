@@ -30,15 +30,6 @@
       <img data-logo src="logo.jpg" alt="Expert Tech">
       <span class="brand-txt"><strong id="brandName"></strong><span id="brandTag"></span></span>
     </a>
-    <div class="header-cta">
-      <a class="btn btn-wa" id="headerWa" href="https://wa.me/201151744228" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.3-.7.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.3-.6-.5z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-        واتساب
-      </a>
-      <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
   </div>
 </header>
 
@@ -62,23 +53,42 @@
     <div class="hero-tag" id="heroTagline"></div>
     <p class="hero-line" id="heroLine"></p>
     <span class="avail-chip" id="heroAvail"><span class="dot"></span><span></span></span>
-    <div class="hero-cta" id="heroCtas"></div>
   </div>
 </section>
 
-<section class="sec-pad" id="courses">
+<section class="quick">
   <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow"><i class="dot"></i> <span id="coursesEyebrow"></span></span>
-      <h2 id="coursesHeading"></h2>
-      <p id="coursesNote"></p>
+    <div class="q-list" id="actionList"></div>
+  </div>
+</section>
+
+<section class="sec-pad" id="courses" style="padding-top:0">
+  <div class="wrap">
+    <div class="acc" id="accCourses">
+      <button class="acc-btn" id="accBtn" type="button" aria-expanded="false" aria-controls="accPanel">
+        <span class="acc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>
+        </span>
+        <span class="acc-label" id="coursesLabel"></span>
+        <span class="acc-count" id="coursesCount"></span>
+        <span class="acc-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </button>
+      <div class="acc-panel" id="accPanel" role="region" aria-labelledby="accBtn">
+        <div class="acc-inner">
+          <div class="acc-body">
+            <p class="acc-note" id="coursesNote"></p>
+            <div class="courses" id="coursesGrid"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="courses" id="coursesGrid"></div>
   </div>
 </section>
 
 <section class="sec-pad" id="register" style="padding-top:0">
-  <div class="wrap reg">
+  <div class="wrap form-wrap">
     <form class="form-card rv" id="regForm" novalidate>
       <h2 id="formHeading"></h2>
       <p class="f-intro" id="formIntro"></p>
@@ -101,14 +111,12 @@
       <button class="btn btn-wa" type="submit" id="formSubmit"></button>
       <div class="form-err" id="formErr" role="alert"></div>
       <div class="form-note is-hidden" id="formNote"></div>
-    </form>
 
-    <div class="reg-side rv" id="contact">
-      <span class="eyebrow"><i class="dot"></i> <span id="contactEyebrow"></span></span>
-      <h2 id="contactHeading"></h2>
-      <p id="contactIntro"></p>
-      <div class="contact-list" id="contactList"></div>
-    </div>
+      <div class="follow-box" id="followBox">
+        <div class="follow-title" id="followTitle"></div>
+        <div class="social-links" id="socialLinks"></div>
+      </div>
+    </form>
   </div>
 </section>
 </main>
@@ -119,7 +127,6 @@
       <img data-logo src="logo.jpg" alt="Expert Tech">
       <span><b id="footName"></b><span id="footAbout"></span></span>
     </div>
-    <div class="foot-links" id="footLinks"></div>
     <div class="copy">
       <span id="footCopyright"></span>
       <span id="footTagline"></span>
@@ -128,16 +135,6 @@
 </footer>
 
 <div class="mbar" id="mobileBar"></div>
-
-<div class="mnav" id="mnav">
-  <div class="mnav-top">
-    <span style="font-weight:800;font-size:17px" id="brandNameM"></span>
-    <button class="close" id="mnavClose" aria-label="إغلاق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <div id="mnavLinks" style="display:contents"></div>
-</div>
 
 <script>window.ET_DATA_FALLBACK = {{DATA}};</script>
 <script>
