@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم Expert Tech</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+{{DASHCSS}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="logo.jpg" alt="">
+  <div>
+    <div class="tt">لوحة تحكم Expert Tech</div>
+    <div class="ts" id="statusLine">بتجهّز…</div>
+  </div>
+  <div class="sp"></div>
+  <span class="pill" id="draftPill" style="display:none">فيه تعديلات مش متنزّلة</span>
+</div>
+
+<div class="layout">
+  <div class="pane">
+    <div class="pane-head">تعديل بيانات الصفحة</div>
+    <div class="chips" id="chips"></div>
+    <div class="form-scroll" id="form"></div>
+    <div class="actions">
+      <button class="btn btn-green" id="btnDownload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+        تحميل data.json
+      </button>
+      <button class="btn btn-ghost" id="btnReload">إعادة تحميل المعاينة</button>
+      <button class="btn btn-danger" id="btnReset">استرجاع النسخة الأصلية</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="pane preview-wrap">
+      <div class="preview-bar">
+        <b style="font-size:13.5px">معاينة مباشرة</b>
+        <span class="url">index.html</span>
+        <button class="mini" id="btnMobile">موبايل</button>
+        <button class="mini" id="btnDesktop">ديسكتوب</button>
+        <a class="mini" href="index.html" target="_blank" rel="noopener">فتح الصفحة</a>
+      </div>
+      <div class="frame-holder" id="frameHolder">
+        <iframe id="frame" src="index.html?preview=1" title="معاينة"></iframe>
+      </div>
+    </div>
+
+    <div class="pane" style="margin-top:16px">
+      <div class="pane-head">النشر على الموقع</div>
+      <div class="card-note">
+        <b>عدّلي، دوسي «تحميل data.json»، وارفعي الملف على جيت هاب.</b>
+        <ol class="steps">
+          <li>دوسي <b>تحميل data.json</b> — الملف هينزل على جهازك.</li>
+          <li>افتحي لينك الرفع:
+            <a href="https://github.com/menna7ahmed/expert-tech-landing/upload/main" target="_blank" rel="noopener">رفع ملف على الريبو</a>
+          </li>
+          <li>اسحبي ملف <code>data.json</code> في الصفحة (أو دوسي Choose your files واختاريه)، وبعدين <b>Commit changes</b>.</li>
+          <li>استني دقيقة تقريبًا، واعملي Refresh للموقع — التعديلات هتظهر.</li>
+        </ol>
+        <div class="warn">
+          <span>⚠️</span>
+          <span>لازم اسم الملف <code>data.json</code> بالظبط، وهو بيرفع في نفس مكان الملف القديم فبيستبدله.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>const ORIGINAL = {{ORIGINAL}};</script>
+<script>
+(function () {
+  'use strict';
+  const clone = o => JSON.parse(JSON.stringify(o));
+  let data = clone(ORIGINAL);
+  let dirty = false;
+  const $ = id => document.getElementById(id);
+
+  function get(p) { return p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), data); }
+  function set(p, v) {
+    const ks = p.split('.'); let o = data;
+    for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
+    o[ks[ks.length - 1]] = v;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  const GROUPS = [
+    { id: 'brand', title: 'الهوية والشعار', fields: [
+      { p: 'brand.name', l: 'اسم الأكاديمية' },
+      { p: 'brand.tagline', l: 'السطر اللي تحت اللوجو (التاجلاين)', hint: 'بيظهر في الهيدر والفوتر' },
+      { p: 'brand.logo', l: 'مسار ملف اللوجو', hint: 'غيّريه لو رفعتي لوجو جديد بنفس الاسم' }
+    ]},
+    { id: 'contact', title: 'الأرقام والتواصل', fields: [
+      { p: 'contact.whatsapp', l: 'رقم الواتساب بالأرقام الدولية بدون +', hint: 'مثال: 201151744228 — كل أزرار الواتساب بتتبني من الرقم ده' },
+      { p: 'contact.whatsappDisplay', l: 'رقم الواتساب كما يظهر للزائر' },
+      { p: 'contact.phone', l: 'رقم الاتصال (لينك tel)' },
+      { p: 'contact.phoneDisplay', l: 'رقم الاتصال كما يظهر' },
+      { p: 'contact.facebook', l: 'لينك فيسبوك', type: 'url', hint: 'سيبيها فاضية لو مش عايزينها تظهر' },
+      { p: 'contact.instagram', l: 'لينك إنستجرام', type: 'url' },
+      { p: 'contact.tiktok', l: 'لينك تيك توك', type: 'url' },
+      { p: 'contact.email', l: 'إيميل', hint: 'فاضي = مش بيظهر' },
+      { p: 'contact.location', l: 'المكان' },
+      { p: 'contact.maps', l: 'لينك الخريطة', type: 'url' }
+    ]},
+    { id: 'hero', title: 'أول الشاشة', fields: [
+      { p: 'hero.eyebrow', l: 'السطر الصغير فوق العنوان' },
+      { p: 'hero.title1', l: 'العنوان — الجزء الأول' },
+      { p: 'hero.title2', l: 'العنوان — الجزء الملوّن', type: 'textarea' },
+      { p: 'hero.sub', l: 'الوصف تحت العنوان', type: 'textarea' },
+      { p: 'hero.ctaPrimary', l: 'الزرار الأساسي' },
+      { p: 'hero.ctaWhatsApp', l: 'زرار الواتساب' },
+      { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة (الأزرار العامة)', type: 'textarea' },
+      { p: 'hero.tags', l: 'الكلمات تحت الأزرار (كل واحدة في سطر)', type: 'list' },
+      { p: 'hero.floats', l: 'الكروت الصغيرة حوالين اللوجو (٤ كروت)', type: 'list' }
+    ]},
+    { id: 'strip', title: 'الشريط تحت أول الشاشة', fields: [
+      { p: 'strip', l: 'العبارات (كل واحدة في سطر)', type: 'list' }
+    ]},
+    { id: 'courses', title: 'الكورسات — العنوان والوصف', fields: [
+      { p: 'courses.eyebrow', l: 'السطر الصغير' },
+      { p: 'courses.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'courses.intro', l: 'الوصف', type: 'textarea' },
+      { p: 'courses.cta', l: 'نص اللينك في كل كارت' },
+      { p: 'courses.waTemplate', l: 'رسالة الواتساب لكل كورس', type: 'textarea', hint: 'استخدمي {course} وهيتحول لاسم الكورس' }
+    ]},
+    { id: 'why', title: 'ليه إحنا — العنوان والوصف', fields: [
+      { p: 'why.eyebrow', l: 'السطر الصغير' },
+      { p: 'why.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'why.intro', l: 'الوصف', type: 'textarea' }
+    ]},
+    { id: 'how', title: 'إزاي تسجل — العنوان والوصف', fields: [
+      { p: 'how.eyebrow', l: 'السطر الصغير' },
+      { p: 'how.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'how.intro', l: 'الوصف', type: 'textarea' }
+    ]},
+    { id: 'form', title: 'فورم الحجز', fields: [
+      { p: 'form.heading', l: 'عنوان الفورم' },
+      { p: 'form.intro', l: 'الوصف', type: 'textarea' },
+      { p: 'form.nameLabel', l: 'اسم خانة الاسم' },
+      { p: 'form.phoneLabel', l: 'اسم خانة الموبايل' },
+      { p: 'form.courseLabel', l: 'اسم خانة الكورس' },
+      { p: 'form.noteLabel', l: 'اسم خانة الملاحظات' },
+      { p: 'form.noteOptional', l: 'كلمة (اختياري)' },
+      { p: 'form.placeholderName', l: 'النص الرمادي في خانة الاسم' },
+      { p: 'form.placeholderPhone', l: 'النص الرمادي في خانة الموبايل' },
+      { p: 'form.placeholderNote', l: 'النص الرمادي في خانة الملاحظات', type: 'textarea' },
+      { p: 'form.submit', l: 'نص زرار الإرسال' },
+      { p: 'form.selectPlaceholder', l: 'أول اختيار في قايمة الكورسات' },
+      { p: 'form.unsure', l: 'اختيار «مش متأكد»' },
+      { p: 'form.note', l: 'ملاحظة تحت الزرار', type: 'textarea', hint: 'سيبيها فاضية ومش هتظهر خالص' },
+      { p: 'form.waIntro', l: 'أول سطر في رسالة الواتساب' },
+      { p: 'form.waName', l: 'سطر الاسم', hint: '{name} = الاسم اللي كتبه الزائر' },
+      { p: 'form.waPhone', l: 'سطر الموبايل', hint: '{phone}' },
+      { p: 'form.waCourse', l: 'سطر الكورس', hint: '{course}' },
+      { p: 'form.waNote', l: 'سطر الملاحظة', hint: '{note}' },
+      { p: 'form.waFrom', l: 'آخر سطر في الرسالة' }
+    ]},
+    { id: 'contactSection', title: 'قسم التواصل', fields: [
+      { p: 'contactSection.eyebrow', l: 'السطر الصغير' },
+      { p: 'contactSection.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'contactSection.intro', l: 'الوصف', type: 'textarea' }
+    ]},
+    { id: 'band', title: 'الشريط الأخير قبل الفوتر', fields: [
+      { p: 'band.heading', l: 'العنوان' },
+      { p: 'band.text', l: 'النص', type: 'textarea' },
+      { p: 'band.cta', l: 'زرار الواتساب' },
+      { p: 'band.cta2', l: 'الزرار التاني' }
+    ]},
+    { id: 'footer', title: 'الفوتر', fields: [
+      { p: 'footer.about', l: 'السطر تحت الاسم' },
+      { p: 'footer.copyright', l: 'حقوق النشر' }
+    ]},
+    { id: 'faq', title: 'أسئلة شائعة (اختياري)', fields: [
+      { p: 'faq.eyebrow', l: 'السطر الصغير' },
+      { p: 'faq.heading', l: 'العنوان' }
+    ]}
+  ];
+
+  const ICON_OPTIONS = [
+    ['computer', 'كمبيوتر'], ['table', 'جدول'], ['chart', 'رسم بياني'], ['code', 'كود'],
+    ['check', 'صح'], ['pin', 'مكان'], ['chat', 'محادثة'], ['star', 'نجمة'], ['screen', 'شاشة'], ['project', 'مشروع']
+  ];
+
+  function fieldHTML(f) {
+    const v = get(f.p);
+    if (f.type === 'list') {
+      const arr = Array.isArray(v) ? v : [];
+      return '<div class="f"><label>' + esc(f.l) + '</label>' +
+        '<textarea data-path="' + f.p + '" data-kind="list">' + esc(arr.join('\n')) + '</textarea>' +
+        (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
+    }
+    if (f.type === 'textarea') {
+      return '<div class="f"><label>' + esc(f.l) + '</label>' +
+        '<textarea data-path="' + f.p + '">' + esc(v || '') + '</textarea>' +
+        (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
+    }
+    return '<div class="f"><label>' + esc(f.l) + '</label>' +
+      '<input type="' + (f.type === 'url' ? 'url' : 'text') + '" dir="auto" data-path="' + f.p + '" value="' + esc(v || '') + '">' +
+      (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
+  }
+
+  function row(label, kind, i, key, hint) {
+    return '<div class="f"><label>' + esc(label) + '</label><input type="text" dir="auto" data-item="' + kind + '" data-i="' + i +
+      '" data-key="' + key + '" value="' + esc(get(kind + '.items.' + i + '.' + key) || '') + '">' +
+      (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+  }
+
+  function itemsHTML(kind) {
+    const list = (get(kind + '.items') || []);
+    const label = kind === 'courses' ? 'الكروت (كورسات)' : kind === 'why' ? 'النقط (ليه إحنا)' : kind === 'how' ? 'الخطوات' : 'الأسئلة';
+    let out = '<div class="grp"><h3><i></i>' + label + '</h3>';
+    list.forEach((it, i) => {
+      out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || it.q || '') + '</b>' +
+        '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
+      if (kind === 'courses') {
+        out += row('الاسم', kind, i, 'title') + row('السطر اللاتيني', kind, i, 'latin') +
+          '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
+          ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+          '</select></div>' +
+          row('السعر (اختياري)', kind, i, 'price', 'سيبه فاضي ومش هيظهر') +
+          '<div class="f"><label>النقط (كل نقطة في سطر)</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="bullets" data-kind="list">' +
+          esc((it.bullets || []).join('\n')) + '</textarea></div>';
+      } else if (kind === 'why') {
+        out += row('العنوان', kind, i, 'title') +
+          '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
+          ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+          '</select></div>' +
+          '<div class="f"><label>النص</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="text">' + esc(it.text || '') + '</textarea></div>';
+      } else if (kind === 'how') {
+        out += row('العنوان', kind, i, 'title') +
+          '<div class="f"><label>النص</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="text">' + esc(it.text || '') + '</textarea></div>';
+      } else {
+        out += row('السؤال', kind, i, 'q') +
+          '<div class="f"><label>الإجابة</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="a">' + esc(it.a || '') + '</textarea></div>';
+      }
+      out += '</div>';
+    });
+    out += '<button class="mini" data-add="' + kind + '">+ إضافة</button></div>';
+    return out;
+  }
+
+  function renderForm() {
+    let html = '';
+    GROUPS.forEach(g => {
+      html += '<div class="grp" id="grp-' + g.id + '"><h3><i></i>' + esc(g.title) + '</h3>' +
+        g.fields.map(fieldHTML).join('') + '</div>';
+      if (g.id === 'courses') html += itemsHTML('courses');
+      if (g.id === 'why') html += itemsHTML('why');
+      if (g.id === 'how') html += itemsHTML('how');
+      if (g.id === 'faq') html += itemsHTML('faq');
+    });
+    $('form').innerHTML = html;
+    $('chips').innerHTML = GROUPS.map(g => '<button class="chip" data-goto="grp-' + g.id + '">' + esc(g.title) + '</button>').join('');
+  }
+
+  let t = null;
+  function pushPreview() {
+    const f = $('frame');
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage({ type: 'et-data', data: data }, '*'); } catch (e) {}
+  }
+  function schedulePreview() { clearTimeout(t); t = setTimeout(pushPreview, 180); }
+
+  function saveDraft() {
+    try { localStorage.setItem('et-draft', JSON.stringify(data)); } catch (e) {}
+    dirty = true;
+    $('draftPill').style.display = '';
+    $('statusLine').textContent = 'آخر تعديل: ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.dataset && el.dataset.path) {
+      const v = el.dataset.kind === 'list'
+        ? el.value.split('\n').map(s => s.trim()).filter(Boolean)
+        : el.value;
+      set(el.dataset.path, v);
+      schedulePreview(); saveDraft();
+    } else if (el.dataset && el.dataset.item) {
+      const i = Number(el.dataset.i);
+      const v = el.dataset.kind === 'list'
+        ? el.value.split('\n').map(s => s.trim()).filter(Boolean)
+        : el.value;
+      data[el.dataset.item].items[i][el.dataset.key] = v;
+      schedulePreview(); saveDraft();
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset && el.dataset.item && el.dataset.key === 'icon') {
+      data[el.dataset.item].items[Number(el.dataset.i)].icon = el.value;
+      schedulePreview(); saveDraft();
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]');
+    if (g) { const n = $(g.dataset.goto); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const kind = add.dataset.add;
+      const blank = kind === 'courses' ? { title: 'كورس جديد', latin: '', icon: 'computer', price: '', bullets: [] }
+        : kind === 'why' ? { icon: 'check', title: 'عنوان جديد', text: '' }
+        : kind === 'how' ? { title: 'خطوة جديدة', text: '' }
+        : { q: 'سؤال جديد', a: '' };
+      data[kind].items = data[kind].items || [];
+      data[kind].items.push(blank);
+      renderForm(); schedulePreview(); saveDraft();
+      return;
+    }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const kind = del.dataset.del, i = Number(del.dataset.i);
+      if (confirm('تحذفي العنصر ده من الصفحة؟')) {
+        data[kind].items.splice(i, 1);
+        renderForm(); schedulePreview(); saveDraft();
+      }
+    }
+  });
+
+  $('btnDownload').addEventListener('click', () => {
+    const blob = new Blob([ETDashboard.json()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('نزّلنا data.json — ارفعيه على جيت هاب');
+  });
+
+  $('btnReset').addEventListener('click', () => {
+    if (!confirm('هترجعي كل حاجة زي ما كانت في النسخة الأصلية. متأكدة؟')) return;
+    data = clone(ORIGINAL);
+    try { localStorage.removeItem('et-draft'); } catch (e) {}
+    dirty = false;
+    $('draftPill').style.display = 'none';
+    $('statusLine').textContent = 'رجعت للنسخة الأصلية';
+    renderForm(); pushPreview();
+    toast('رجعت النسخة الأصلية');
+  });
+
+  $('btnReload').addEventListener('click', () => { $('frame').src = 'index.html?preview=1&t=' + Date.now(); });
+  $('btnMobile').addEventListener('click', () => $('frameHolder').classList.add('mobile'));
+  $('btnDesktop').addEventListener('click', () => $('frameHolder').classList.remove('mobile'));
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg; el.classList.add('on');
+    setTimeout(() => el.classList.remove('on'), 2600);
+  }
+
+  window.ETDashboard = {
+    getData: () => clone(data),
+    setData: d => { data = clone(d); renderForm(); pushPreview(); saveDraft(); },
+    original: () => clone(ORIGINAL),
+    json: () => JSON.stringify(data, null, 2) + '\n'
+  };
+
+  renderForm();
+  $('frame').addEventListener('load', () => { pushPreview(); });
+  fetch('data.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d) { data = d; renderForm(); }
+      try {
+        const draft = JSON.parse(localStorage.getItem('et-draft') || 'null');
+        if (draft && confirm('فيه تعديلات كنتي عملتيها ومحفوظة في المتصفح. تحبي نكمل منها؟')) {
+          data = draft; renderForm(); dirty = true; $('draftPill').style.display = '';
+        }
+      } catch (e) {}
+      $('statusLine').textContent = dirty ? 'شغالة على تعديلات محفوظة في المتصفح' : 'جاهزة للتعديل';
+      pushPreview();
+    })
+    .catch(() => {
+      $('statusLine').textContent = 'مقرتش أقرا data.json — شغالة على النسخة الأصلية';
+      pushPreview();
+    });
+})();
+</script>
+</body>
+</html>
