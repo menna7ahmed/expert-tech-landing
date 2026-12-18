@@ -105,43 +105,21 @@
       { p: 'contact.whatsappDisplay', l: 'رقم الواتساب كما يظهر للزائر' },
       { p: 'contact.phone', l: 'رقم الاتصال (لينك tel)' },
       { p: 'contact.phoneDisplay', l: 'رقم الاتصال كما يظهر' },
-      { p: 'contact.facebook', l: 'لينك فيسبوك', type: 'url', hint: 'سيبيها فاضية لو مش عايزينها تظهر' },
+      { p: 'contact.facebook', l: 'لينك فيسبوك', type: 'url', hint: 'سيبه فاضي ومش هيظهر' },
       { p: 'contact.instagram', l: 'لينك إنستجرام', type: 'url' },
-      { p: 'contact.tiktok', l: 'لينك تيك توك', type: 'url' },
-      { p: 'contact.email', l: 'إيميل', hint: 'فاضي = مش بيظهر' },
-      { p: 'contact.location', l: 'المكان' },
-      { p: 'contact.maps', l: 'لينك الخريطة', type: 'url' }
+      { p: 'contact.email', l: 'إيميل', hint: 'فاضي = مش بيظهر' }
     ]},
     { id: 'hero', title: 'أول الشاشة', fields: [
-      { p: 'hero.eyebrow', l: 'السطر الصغير فوق العنوان' },
-      { p: 'hero.title1', l: 'العنوان — الجزء الأول' },
-      { p: 'hero.title2', l: 'العنوان — الجزء الملوّن', type: 'textarea' },
-      { p: 'hero.sub', l: 'الوصف تحت العنوان', type: 'textarea' },
-      { p: 'hero.ctaPrimary', l: 'الزرار الأساسي' },
-      { p: 'hero.ctaWhatsApp', l: 'زرار الواتساب' },
-      { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة (الأزرار العامة)', type: 'textarea' },
-      { p: 'hero.tags', l: 'الكلمات تحت الأزرار (كل واحدة في سطر)', type: 'list' },
-      { p: 'hero.floats', l: 'الكروت الصغيرة حوالين اللوجو (٤ كروت)', type: 'list' }
-    ]},
-    { id: 'strip', title: 'الشريط تحت أول الشاشة', fields: [
-      { p: 'strip', l: 'العبارات (كل واحدة في سطر)', type: 'list' }
+      { p: 'hero.line', l: 'السطر تحت اسم الأكاديمية' },
+      { p: 'hero.availability', l: 'سطر الأونلاين والأوف لاين' },
+      { p: 'hero.cta', l: 'نص زرار الحجز' },
+      { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة', type: 'textarea' }
     ]},
     { id: 'courses', title: 'الكورسات — العنوان والوصف', fields: [
       { p: 'courses.eyebrow', l: 'السطر الصغير' },
-      { p: 'courses.heading', l: 'العنوان', type: 'textarea' },
-      { p: 'courses.intro', l: 'الوصف', type: 'textarea' },
-      { p: 'courses.cta', l: 'نص اللينك في كل كارت' },
-      { p: 'courses.waTemplate', l: 'رسالة الواتساب لكل كورس', type: 'textarea', hint: 'استخدمي {course} وهيتحول لاسم الكورس' }
-    ]},
-    { id: 'why', title: 'ليه إحنا — العنوان والوصف', fields: [
-      { p: 'why.eyebrow', l: 'السطر الصغير' },
-      { p: 'why.heading', l: 'العنوان', type: 'textarea' },
-      { p: 'why.intro', l: 'الوصف', type: 'textarea' }
-    ]},
-    { id: 'how', title: 'إزاي تسجل — العنوان والوصف', fields: [
-      { p: 'how.eyebrow', l: 'السطر الصغير' },
-      { p: 'how.heading', l: 'العنوان', type: 'textarea' },
-      { p: 'how.intro', l: 'الوصف', type: 'textarea' }
+      { p: 'courses.heading', l: 'العنوان' },
+      { p: 'courses.note', l: 'السطر تحت العنوان', type: 'textarea' },
+      { p: 'courses.availability', l: 'الكلام اللي على كل كارت (أونلاين وأوف لاين)' }
     ]},
     { id: 'form', title: 'فورم الحجز', fields: [
       { p: 'form.heading', l: 'عنوان الفورم' },
@@ -157,7 +135,7 @@
       { p: 'form.submit', l: 'نص زرار الإرسال' },
       { p: 'form.selectPlaceholder', l: 'أول اختيار في قايمة الكورسات' },
       { p: 'form.unsure', l: 'اختيار «مش متأكد»' },
-      { p: 'form.note', l: 'ملاحظة تحت الزرار', type: 'textarea', hint: 'سيبيها فاضية ومش هتظهر خالص' },
+      { p: 'form.note', l: 'ملاحظة تحت الزرار', type: 'textarea', hint: 'سيبه فاضي ومش هيظهر' },
       { p: 'form.waIntro', l: 'أول سطر في رسالة الواتساب' },
       { p: 'form.waName', l: 'سطر الاسم', hint: '{name} = الاسم اللي كتبه الزائر' },
       { p: 'form.waPhone', l: 'سطر الموبايل', hint: '{phone}' },
@@ -167,22 +145,12 @@
     ]},
     { id: 'contactSection', title: 'قسم التواصل', fields: [
       { p: 'contactSection.eyebrow', l: 'السطر الصغير' },
-      { p: 'contactSection.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'contactSection.heading', l: 'العنوان' },
       { p: 'contactSection.intro', l: 'الوصف', type: 'textarea' }
-    ]},
-    { id: 'band', title: 'الشريط الأخير قبل الفوتر', fields: [
-      { p: 'band.heading', l: 'العنوان' },
-      { p: 'band.text', l: 'النص', type: 'textarea' },
-      { p: 'band.cta', l: 'زرار الواتساب' },
-      { p: 'band.cta2', l: 'الزرار التاني' }
     ]},
     { id: 'footer', title: 'الفوتر', fields: [
       { p: 'footer.about', l: 'السطر تحت الاسم' },
       { p: 'footer.copyright', l: 'حقوق النشر' }
-    ]},
-    { id: 'faq', title: 'أسئلة شائعة (اختياري)', fields: [
-      { p: 'faq.eyebrow', l: 'السطر الصغير' },
-      { p: 'faq.heading', l: 'العنوان' }
     ]}
   ];
 
@@ -223,13 +191,10 @@
       out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || it.q || '') + '</b>' +
         '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
       if (kind === 'courses') {
-        out += row('الاسم', kind, i, 'title') + row('السطر اللاتيني', kind, i, 'latin') +
+        out += row('اسم الكورس', kind, i, 'title') + row('السطر اللاتيني (اختياري)', kind, i, 'latin') +
           '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
           ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
-          '</select></div>' +
-          row('السعر (اختياري)', kind, i, 'price', 'سيبه فاضي ومش هيظهر') +
-          '<div class="f"><label>النقط (كل نقطة في سطر)</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="bullets" data-kind="list">' +
-          esc((it.bullets || []).join('\n')) + '</textarea></div>';
+          '</select></div>';
       } else if (kind === 'why') {
         out += row('العنوان', kind, i, 'title') +
           '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
@@ -255,9 +220,6 @@
       html += '<div class="grp" id="grp-' + g.id + '"><h3><i></i>' + esc(g.title) + '</h3>' +
         g.fields.map(fieldHTML).join('') + '</div>';
       if (g.id === 'courses') html += itemsHTML('courses');
-      if (g.id === 'why') html += itemsHTML('why');
-      if (g.id === 'how') html += itemsHTML('how');
-      if (g.id === 'faq') html += itemsHTML('faq');
     });
     $('form').innerHTML = html;
     $('chips').innerHTML = GROUPS.map(g => '<button class="chip" data-goto="grp-' + g.id + '">' + esc(g.title) + '</button>').join('');
@@ -310,10 +272,7 @@
     const add = e.target.closest('[data-add]');
     if (add) {
       const kind = add.dataset.add;
-      const blank = kind === 'courses' ? { title: 'كورس جديد', latin: '', icon: 'computer', price: '', bullets: [] }
-        : kind === 'why' ? { icon: 'check', title: 'عنوان جديد', text: '' }
-        : kind === 'how' ? { title: 'خطوة جديدة', text: '' }
-        : { q: 'سؤال جديد', a: '' };
+      const blank = { title: 'كورس جديد', latin: '', icon: 'computer' };
       data[kind].items = data[kind].items || [];
       data[kind].items.push(blank);
       renderForm(); schedulePreview(); saveDraft();
