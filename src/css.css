@@ -152,19 +152,6 @@ bdi{direction:ltr;unicode-bidi:isolate}
   background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.32);border-radius:10px;padding:10px 13px}
 .form-err.on{display:block}
 
-/* follow row inside the form card */
-.follow-box{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
-.follow-box.is-hidden{display:none!important}
-.follow-title{font-size:14px;font-weight:700;color:#cdd6ff;margin-bottom:12px}
-.follow-title:empty{display:none}
-.social-links{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
-.social-link{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:#c3cbe8;
-  transition:transform .18s ease,border-color .18s ease,background .18s ease}
-.social-link svg{width:19px;height:19px}
-.social-link:hover{transform:translateY(-2px);border-color:rgba(43,124,255,.5);background:rgba(43,124,255,.14)}
-.social-link.fb{background:rgba(24,119,242,.14);border-color:rgba(24,119,242,.36);color:#79b3ff}
-
 /* ---------- mobile bar ---------- */
 .mbar{display:none;position:fixed;inset-inline:0;bottom:0;z-index:70;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
   background:rgba(5,8,26,.94);border-top:1px solid var(--line-2);backdrop-filter:blur(12px)}

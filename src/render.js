@@ -11,12 +11,10 @@
     pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     chat: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>',
     phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
   };
   var WA = '<path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.3-.7.1-1.7-.8-2.8-1.5-3.9-3.3-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.3-.6-.5z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/>';
   var FB = '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/>';
-  var IG = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>';
 
   function svg(paths, filled) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" ' +
@@ -47,8 +45,7 @@
     if (!d) return;
     current = d;
     var brand = d.brand || {}, c = d.contact || {}, hero = d.hero || {},
-        act = d.actions || {}, co = d.courses || {}, f = d.form || {},
-        fol = d.follow || {};
+        act = d.actions || {}, co = d.courses || {}, f = d.form || {};
 
     document.querySelectorAll('[data-logo]').forEach(function (img) {
       if (brand.logo) img.setAttribute('src', brand.logo);
@@ -115,15 +112,6 @@
       noteBox.innerHTML = f.note ? svg(I.info) + '<span>' + esc(f.note) + '</span>' : '';
       noteBox.classList.toggle('is-hidden', !f.note);
     }
-
-    /* follow row */
-    var social = [];
-    if (c.facebook) social.push('<a class="social-link fb" href="' + esc(c.facebook) + '" target="_blank" rel="noopener" aria-label="فيسبوك">' + svg(FB, true) + '</a>');
-    if (c.instagram) social.push('<a class="social-link" href="' + esc(c.instagram) + '" target="_blank" rel="noopener" aria-label="إنستجرام">' + svg(IG) + '</a>');
-    if (c.email) social.push('<a class="social-link" href="mailto:' + esc(c.email) + '" aria-label="إيميل">' + svg(I.mail) + '</a>');
-    set('socialLinks', social.join(''));
-    txt('followTitle', fol.title);
-    hide('followBox', !social.length && !fol.title);
 
     /* mobile bar */
     set('mobileBar',
