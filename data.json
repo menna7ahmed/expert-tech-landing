@@ -29,27 +29,22 @@
     "items": [
       {
         "title": "Computer Skills",
-        "desc": "من أول ما تمسكي الماوس لحد الملفات والإنترنت، خطوة بخطوة.",
         "icon": "computer"
       },
       {
         "title": "Excel Basic",
-        "desc": "الجداول والمعادلات والتنسيقات اللي محتاجاها في أي شغل.",
         "icon": "table"
       },
       {
         "title": "Excel Advanced",
-        "desc": "معادلات متقدمة وجداول محورية وتقارير تطلّعي شغلك بسرعة.",
         "icon": "gauge"
       },
       {
         "title": "Data Analysis (Excel / Power BI / Python)",
-        "desc": "تنظيم البيانات وتحويلها لتقارير ورسومات تفهمي منها القرار.",
         "icon": "chart"
       },
       {
         "title": "Marketing",
-        "desc": "أساسيات التسويق والمحتوى وإدارة صفحات السوشيال ميديا.",
         "icon": "megaphone"
       }
     ]
