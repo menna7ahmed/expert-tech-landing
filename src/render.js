@@ -51,7 +51,7 @@
     });
     txt('brandName', brand.name);
     txt('brandTag', brand.tagline);
-    document.title = (brand.name || 'Expert Tech') + ' — كورسات البرمجة والتحول الرقمي وتحليل البيانات في الأقصر';
+    document.title = (brand.name || 'Expert Tech') + ' — كل ما يخص البرمجة والتحول الرقمي وتحليل البيانات';
     var ogt = document.querySelector('meta[property="og:title"]');
     if (ogt) ogt.setAttribute('content', (brand.name || '') + ' — ' + (brand.tagline || ''));
 
@@ -82,7 +82,7 @@
     set('coursesGrid', items.map(function (it, i) {
       return '<article class="course" style="--i:' + i + '">' +
         '<span class="c-ico" aria-hidden="true">' + svg(I[it.icon] || I.computer) + '</span>' +
-        '<h3>' + esc(it.title) + '</h3>' +
+        '<h3 dir="auto">' + esc(it.title) + '</h3>' +
         (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
       '</article>';
     }).join(''));
