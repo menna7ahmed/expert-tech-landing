@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم Expert Tech</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070b1c; --panel:#0d1430; --panel2:#111a3c; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.18);
+  --blue:#2b7cff; --violet:#7b4dff; --cyan:#25d0e6; --green:#25d366; --danger:#ff6b6b;
+  --text:#eef2ff; --muted:#9aa3c8;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;
+  font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:#9dc0ff}
+h1,h2,h3{margin:0;line-height:1.3}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;
+  padding:12px 18px;background:rgba(7,11,28,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar img{width:36px;height:36px;border-radius:50%}
+.topbar .tt{font-weight:800;font-size:16.5px}
+.topbar .ts{font-size:12px;color:var(--muted)}
+.topbar .sp{flex:1}
+.pill{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+  background:rgba(43,124,255,.14);border:1px solid rgba(43,124,255,.35);color:#bcd2ff}
+.layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;padding:18px;align-items:start}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pane-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.03);font-weight:700;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chip{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfd7f5}
+.chip:hover{background:rgba(43,124,255,.14);border-color:rgba(43,124,255,.4);color:#fff}
+.form-scroll{max-height:calc(100vh - 230px);overflow:auto;padding:6px 14px 20px}
+.grp{margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+.grp:first-child{border-top:0;margin-top:6px}
+.grp h3{font-size:15px;color:#c7d1f2;display:flex;align-items:center;gap:8px}
+.grp h3 i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block}
+.f{margin:12px 0}
+.f label{display:block;font-size:13.5px;font-weight:700;color:#dfe6ff;margin-bottom:6px}
+.f .hint{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:4px}
+input[type=text],input[type=url],textarea,select{width:100%;font-family:inherit;font-size:14.5px;color:#fff;
+  background:#080e24;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+textarea{min-height:70px;resize:vertical;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(43,124,255,.8);box-shadow:0 0 0 3px rgba(43,124,255,.16)}
+select option{background:#0b1330}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:rgba(255,255,255,.03)}
+.item-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.item-head b{font-size:13.5px;color:#cfd7f5;flex:1}
+.mini{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid var(--line2);color:#e6ebff}
+.mini:hover{background:rgba(255,255,255,.12)}
+.mini.del{color:#ffb3b3;border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.1)}
+.actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;padding:14px;
+  border-top:1px solid var(--line);background:rgba(7,11,28,.96);backdrop-filter:blur(10px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:700;
+  padding:11px 18px;border-radius:11px;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-primary{background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff}
+.btn-green{background:var(--green);color:#06230f}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line2);color:var(--text)}
+.btn-danger{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.4);color:#ffc0c0}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{width:17px;height:17px}
+.preview-wrap{display:flex;flex-direction:column;height:calc(100vh - 130px)}
+.preview-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.preview-bar .url{flex:1;font-size:12px;color:var(--muted);direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame-holder{flex:1;overflow:auto;background:#05081a;display:flex;justify-content:center;padding:10px}
+iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;transition:width .2s}
+.frame-holder.mobile iframe{width:390px;max-width:100%}
+.card-note{padding:14px 16px;border-top:1px solid var(--line);background:rgba(255,255,255,.02);font-size:13.5px;color:#c3cbe8}
+.card-note b{color:#fff}
+.steps{margin:8px 0 0;padding-inline-start:20px;font-size:13.5px;color:#c3cbe8}
+.steps li{margin:6px 0}
+.steps code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.warn{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#ffd9a8;
+  background:rgba(255,190,90,.08);border:1px solid rgba(255,190,90,.28);border-radius:10px;padding:10px 12px;margin-top:10px}
+.toast{position:fixed;inset-inline-start:50%;transform:translateX(50%);bottom:24px;z-index:90;
+  background:#123d24;border:1px solid rgba(37,211,102,.5);color:#c9f7d9;padding:12px 18px;border-radius:12px;
+  font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.hide{display:none!important}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .preview-wrap{height:70vh;order:-1}
+  .form-scroll{max-height:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="logo.jpg" alt="">
+  <div>
+    <div class="tt">لوحة تحكم Expert Tech</div>
+    <div class="ts" id="statusLine">بتجهّز…</div>
+  </div>
+  <div class="sp"></div>
+  <span class="pill" id="draftPill" style="display:none">فيه تعديلات مش متنزّلة</span>
+</div>
+
+<div class="layout">
+  <!-- ============ FORM ============ -->
+  <div class="pane">
+    <div class="pane-head">تعديل بيانات الصفحة</div>
+    <div class="chips" id="chips"></div>
+    <div class="form-scroll" id="form"></div>
+    <div class="actions">
+      <button class="btn btn-green" id="btnDownload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+        تحميل data.json
+      </button>
+      <button class="btn btn-ghost" id="btnReload">إعادة تحميل المعاينة</button>
+      <button class="btn btn-danger" id="btnReset">استرجاع النسخة الأصلية</button>
+    </div>
+  </div>
+
+  <!-- ============ PREVIEW + PUBLISH ============ -->
+  <div>
+    <div class="pane preview-wrap">
+      <div class="preview-bar">
+        <b style="font-size:13.5px">معاينة مباشرة</b>
+        <span class="url" id="previewUrl">index.html</span>
+        <button class="mini" id="btnMobile">موبايل</button>
+        <button class="mini" id="btnDesktop">ديسكتوب</button>
+        <a class="mini" href="index.html" target="_blank" rel="noopener">فتح الصفحة</a>
+      </div>
+      <div class="frame-holder" id="frameHolder">
+        <iframe id="frame" src="index.html?preview=1" title="معاينة"></iframe>
+      </div>
+    </div>
+
+    <div class="pane" style="margin-top:16px">
+      <div class="pane-head">النشر على الموقع</div>
+      <div class="card-note">
+        <b>الطريقة الأولى (جاهزة الآن):</b> نزّلي الملف وارفعيه على جيت هاب.
+        <ol class="steps">
+          <li>دوسي <b>تحميل data.json</b> — الملف هينزل على جهازك.</li>
+          <li>افتحي لينك الرفع:
+            <a href="https://github.com/menna7ahmed/expert-tech-landing/upload/main" target="_blank" rel="noopener">رفع ملف على الريبو</a>
+          </li>
+          <li>اسحبي ملف <code>data.json</code> في الصفحة (أو دوسي Choose your files واختاريه)، وبعدين <b>Commit changes</b>.</li>
+          <li>استني دقيقة تقريبًا، واعملي Refresh للموقع — التعديلات هتظهر.</li>
+        </ol>
+        <div class="warn">
+          <span>⚠️</span>
+          <span>لازم يكون اسم الملف <code>data.json</code> بالظبط، وهو بيرفع في نفس مكان الملف القديم فبيستبدله.</span>
+        </div>
+      </div>
+      <div class="card-note" style="border-top:1px solid var(--line)">
+        <b>الطريقة التانية (النشر المباشر من هنا):</b> لسه مش متفعّلة.
+        <div style="margin-top:6px;color:var(--muted)">
+          عشان الزرار ده يحفظ على الموقع علطول، محتاج ربط آمن بحساب جيت هاب. الربط ده مش بيتحط في صفحة مفتوحة،
+          فهيتظبط من فريق Instinct بشكل منفصل.
+        </div>
+        <button class="btn btn-ghost" id="btnPublish" disabled style="margin-top:10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          نشر مباشر (غير متاح حاليًا)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>const ORIGINAL = {"brand": {"name": "Expert Tech", "tagline": "From Learning To Earnings", "logo": "logo.jpg"}, "contact": {"whatsapp": "201151744228", "whatsappDisplay": "+20 11 51744228", "phone": "+201151744228", "phoneDisplay": "+20 11 51744228", "facebook": "https://www.facebook.com/experttech26", "instagram": "", "tiktok": "", "email": "", "location": "الأقصر، مصر", "maps": "https://www.google.com/maps/search/?api=1&query=Luxor%2C+Egypt"}, "hero": {"eyebrow": "الأقصر · من التعلّم للكسب", "title1": "مش مجرد كورسات.", "title2": "مكان تتعلّم فيه، تطبّق، وتبني مستقبلك المهني.", "sub": "أكاديمية Expert Tech في الأقصر. كورسات كمبيوتر من أول ما تفتح الجهاز، وتحليل بيانات بـ Excel و Power BI و Python — شرح على الجهاز، ومشروع في آخر كورس الكمبيوتر.", "ctaPrimary": "احجز مكانك", "ctaWhatsApp": "كلمنا على واتساب", "waMessage": "مرحبًا Expert Tech، عايز أعرف تفاصيل الكورسات والمواعيد.", "tags": ["كورسات كمبيوتر", "تحليل بيانات Excel", "Power BI", "Python"], "floats": ["تدريب على الجهاز", "مشروع تطبيقي", "الأقصر", "من الصفر"]}, "strip": ["تدريب عملي على الجهاز", "مشروع في آخر الكورس", "في الأقصر", "الحجز والتواصل على واتساب"], "courses": {"eyebrow": "الكورسات", "heading": "أربع كورسات، وكل واحد بيطلع منه بشغل تعمله بإيدك", "intro": "ابدأ من الكمبيوتر لو لسه في أول الطريق، أو ادخل على تحليل البيانات على طول. مش متأكد تناسبك إيه؟ ابعتلنا على واتساب وإحنا نساعدك تختار.", "waTemplate": "مرحبًا Expert Tech، مهتم بكورس {course} — عايز أعرف المواعيد وعدد المحاضرات والتفاصيل.", "cta": "اسأل عن الكورس", "items": [{"title": "كورس الكمبيوتر من الصفر", "latin": "Computer Skills", "icon": "computer", "price": "", "bullets": ["Windows وإدارة الملفات والبحث على الإنترنت", "الإيميل والمرفقات و Google Drive", "Word والتقارير، و Excel بالجداول والمعادلات والرسوم", "PowerPoint واستخدام الـ AI في الشغل", "مشروع تطبيقي في آخر الكورس"]}, {"title": "تحليل البيانات بـ Excel", "latin": "Data Analysis · Excel", "icon": "table", "price": "", "bullets": ["تجهيز البيانات وتنظيمها في جداول سليمة", "المعادلات والدوال اللي بتحتاجها في الشغل", "الجداول المحورية Pivot Tables", "الرسوم والتقارير اللي بتوصل الفكرة"]}, {"title": "تحليل البيانات بـ Power BI", "latin": "Data Analysis · Power BI", "icon": "chart", "price": "", "bullets": ["الاتصال بمصادر البيانات وتنظيفها", "بناء موديل البيانات والعلاقات", "مقاييس وحسابات بـ DAX", "داشبورد تفاعلي تقدر تعرضه في الشغل"]}, {"title": "تحليل البيانات بـ Python", "latin": "Data Analysis · Python", "icon": "code", "price": "", "bullets": ["أساسيات Python خطوة بخطوة", "pandas لتنظيم البيانات وتحليلها", "استكشاف البيانات والإجابة على أسئلة منها", "رسوم بيانية توضّح النتيجة"]}]}, "why": {"eyebrow": "ليه Expert Tech", "heading": "مش مجرد كورسات… مكان تتعلم فيه وتطبق", "intro": "ده وصفنا بيه نفسنا من أول يوم: مكان تتعلم فيه، تطبق، وتبني مستقبلك المهني.", "items": [{"icon": "check", "title": "تتعلم بإيدك على الجهاز", "text": "مش بس slides. كل حاجة بتتعمل قدامك وبتعملها مع المدرب، ومشروع تطبيقي في آخر الكورس."}, {"icon": "pin", "title": "في الأقصر، قريب منك", "text": "أكاديمية في الأقصر — تروح بنفسك وتتابع مع المدرب وجهاً لوجه، من غير ما تقعد لوحدك ورا شاشة."}, {"icon": "chat", "title": "تواصل مباشر على واتساب", "text": "بتتكلم مع حد من الفريق، وبتعرف المواعيد وعدد المحاضرات قبل ما تحجز أي حاجة."}, {"icon": "star", "title": "من الصفر، وبالعربي", "text": "كورس الكمبيوتر بيبدأ من أول ما تفتح الجهاز، وكل الشرح بالعربي وبأمثلة من الشغل الحقيقي."}]}, "how": {"eyebrow": "إزاي تسجل", "heading": "تلات خطوات بس، ومفيش تعقيد", "intro": "مفيش تعقيد. اختار، ابعت، وإحنا نكمل معاك.", "items": [{"title": "اختار الكورس", "text": "شوف الكورسات فوق واختار اللي يناسب مستواك وهدفك."}, {"title": "ابعتلنا بياناتك", "text": "املا الفورم تحت أو ابعت رسالة على واتساب — الاسم والرقم والكورس اللي عايزه."}, {"title": "نرد عليك ونحجز", "text": "بنبعتلك المواعيد وعدد المحاضرات والتفاصيل، وتأكد الحجز معانا."}]}, "form": {"heading": "احجز مكانك", "intro": "املا البيانات وهنبعتلك على واتساب بالمواعيد وعدد المحاضرات.", "nameLabel": "الاسم", "phoneLabel": "رقم الموبايل / واتساب", "courseLabel": "الكورس اللي مهتم بيه", "noteLabel": "حاجة تحب تقولها؟", "noteOptional": "(اختياري)", "placeholderName": "اسمك بالكامل", "placeholderPhone": "01xxxxxxxxx", "placeholderNote": "مثلاً: مستواي في الكمبيوتر مبتدئ، أو مواعيد مناسبة بعد الشغل", "submit": "ابعت على واتساب", "selectPlaceholder": "اختار الكورس", "unsure": "مش متأكد لسه — عايز أستشير", "note": "", "waIntro": "مرحبًا Expert Tech،", "waName": "أنا: {name}", "waPhone": "رقم الموبايل: {phone}", "waCourse": "مهتم بـ: {course}", "waNote": "ملاحظة: {note}", "waFrom": "(الرسالة دي جاية من صفحة الموقع)"}, "contactSection": {"eyebrow": "تواصل معنا", "heading": "عايز تسأل الأول؟ كلمنا على واتساب", "intro": "ابعتلنا اسم الكورس اللي مهتم بيه، وإحنا نرد عليك بالمواعيد وعدد المحاضرات والتفاصيل. ولو لسه مش متأكد تبدأ بإيه، قولنا مستواك وإحنا نرشحلك."}, "band": {"heading": "خطوة واحدة تفصلك عن أول كورس", "text": "ابعتلنا على واتساب واعرف المواعيد وعدد المحاضرات والتفاصيل على طول.", "cta": "كلمنا على واتساب", "cta2": "املا الفورم"}, "footer": {"about": "من التعلّم للكسب · الأقصر، مصر", "copyright": "Expert Tech — الأقصر، مصر"}, "faq": {"eyebrow": "أسئلة شائعة", "heading": "أسئلة بتتكرر", "items": []}};</script>
+<script>
+(function () {
+  'use strict';
+  const clone = o => JSON.parse(JSON.stringify(o));
+  let data = clone(ORIGINAL);
+  let dirty = false;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- paths ---------- */
+  function get(p) { return p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), data); }
+  function set(p, v) {
+    const ks = p.split('.'); let o = data;
+    for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
+    o[ks[ks.length - 1]] = v;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  /* ---------- schema: every plain field on the page ---------- */
+  const GROUPS = [
+    { id: 'brand', title: 'الهوية والشعار', fields: [
+      { p: 'brand.name', l: 'اسم الأكاديمية' },
+      { p: 'brand.tagline', l: 'السطر اللي تحت اللوجو (التاجلاين)', hint: 'بيظهر في الهيدر والفوتر' },
+      { p: 'brand.logo', l: 'مسار ملف اللوجو', hint: 'غيّريه لو رفعتي لوجو جديد بنفس الاسم' }
+    ]},
+    { id: 'contact', title: 'الأرقام والتواصل', fields: [
+      { p: 'contact.whatsapp', l: 'رقم الواتساب بالأرقام الدولية بدون +', hint: 'مثال: 201151744228 — كل أزرار الواتساب بتتبني من الرقم ده' },
+      { p: 'contact.whatsappDisplay', l: 'رقم الواتساب كما يظهر للزائر' },
+      { p: 'contact.phone', l: 'رقم الاتصال (لينك tel)' },
+      { p: 'contact.phoneDisplay', l: 'رقم الاتصال كما يظهر' },
+      { p: 'contact.facebook', l: 'لينك فيسبوك', type: 'url', hint: 'سيبيها فاضية لو مش عايزينها تظهر' },
+      { p: 'contact.instagram', l: 'لينك إنستجرام', type: 'url' },
+      { p: 'contact.tiktok', l: 'لينك تيك توك', type: 'url' },
+      { p: 'contact.email', l: 'إيميل', hint: 'فاضي = مش بيظهر' },
+      { p: 'contact.location', l: 'المكان' },
+      { p: 'contact.maps', l: 'لينك الخريطة', type: 'url' }
+    ]},
+    { id: 'hero', title: 'أول الشاشة', fields: [
+      { p: 'hero.eyebrow', l: 'السطر الصغير فوق العنوان' },
+      { p: 'hero.title1', l: 'العنوان — الجزء الأول' },
+      { p: 'hero.title2', l: 'العنوان — الجزء الملوّن', type: 'textarea' },
+      { p: 'hero.sub', l: 'الوصف تحت العنوان', type: 'textarea' },
+      { p: 'hero.ctaPrimary', l: 'الزرار الأساسي' },
+      { p: 'hero.ctaWhatsApp', l: 'زرار الواتساب' },
+      { p: 'hero.waMessage', l: 'رسالة الواتساب الجاهزة (الأزرار العامة)', type: 'textarea' },
+      { p: 'hero.tags', l: 'الكلمات تحت الأزرار (كل واحدة في سطر)', type: 'list' },
+      { p: 'hero.floats', l: 'الكروت الصغيرة حوالين اللوجو (٤ كروت)', type: 'list' }
+    ]},
+    { id: 'strip', title: 'الشريط تحت أول الشاشة', fields: [
+      { p: 'strip', l: 'العبارات (كل واحدة في سطر)', type: 'list' }
+    ]},
+    { id: 'courses', title: 'الكورسات — العنوان والوصف', fields: [
+      { p: 'courses.eyebrow', l: 'السطر الصغير' },
+      { p: 'courses.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'courses.intro', l: 'الوصف', type: 'textarea' },
+      { p: 'courses.cta', l: 'نص اللينك في كل كارت' },
+      { p: 'courses.waTemplate', l: 'رسالة الواتساب لكل كورس', type: 'textarea', hint: 'استخدمي {course} وهيتحول لاسم الكورس' }
+    ]},
+    { id: 'why', title: 'ليه إحنا — العنوان والوصف', fields: [
+      { p: 'why.eyebrow', l: 'السطر الصغير' },
+      { p: 'why.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'why.intro', l: 'الوصف', type: 'textarea' }
+    ]},
+    { id: 'how', title: 'إزاي تسجل — العنوان والوصف', fields: [
+      { p: 'how.eyebrow', l: 'السطر الصغير' },
+      { p: 'how.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'how.intro', l: 'الوصف', type: 'textarea' }
+    ]},
+    { id: 'form', title: 'فورم الحجز', fields: [
+      { p: 'form.heading', l: 'عنوان الفورم' },
+      { p: 'form.intro', l: 'الوصف', type: 'textarea' },
+      { p: 'form.nameLabel', l: 'اسم خانة الاسم' },
+      { p: 'form.phoneLabel', l: 'اسم خانة الموبايل' },
+      { p: 'form.courseLabel', l: 'اسم خانة الكورس' },
+      { p: 'form.noteLabel', l: 'اسم خانة الملاحظات' },
+      { p: 'form.noteOptional', l: 'كلمة (اختياري)' },
+      { p: 'form.placeholderName', l: 'النص الرمادي في خانة الاسم' },
+      { p: 'form.placeholderPhone', l: 'النص الرمادي في خانة الموبايل' },
+      { p: 'form.placeholderNote', l: 'النص الرمادي في خانة الملاحظات', type: 'textarea' },
+      { p: 'form.submit', l: 'نص زرار الإرسال' },
+      { p: 'form.selectPlaceholder', l: 'أول اختيار في قايمة الكورسات' },
+      { p: 'form.unsure', l: 'اختيار «مش متأكد»' },
+      { p: 'form.note', l: 'ملاحظة تحت الزرار', type: 'textarea', hint: 'سيبيها فاضية ومش هتظهر خالص' },
+      { p: 'form.waIntro', l: 'أول سطر في رسالة الواتساب' },
+      { p: 'form.waName', l: 'سطر الاسم', hint: '{name} = الاسم اللي كتبه الزائر' },
+      { p: 'form.waPhone', l: 'سطر الموبايل', hint: '{phone}' },
+      { p: 'form.waCourse', l: 'سطر الكورس', hint: '{course}' },
+      { p: 'form.waNote', l: 'سطر الملاحظة', hint: '{note}' },
+      { p: 'form.waFrom', l: 'آخر سطر في الرسالة' }
+    ]},
+    { id: 'contactSection', title: 'قسم التواصل', fields: [
+      { p: 'contactSection.eyebrow', l: 'السطر الصغير' },
+      { p: 'contactSection.heading', l: 'العنوان', type: 'textarea' },
+      { p: 'contactSection.intro', l: 'الوصف', type: 'textarea' }
+    ]},
+    { id: 'band', title: 'الشريط الأخير قبل الفوتر', fields: [
+      { p: 'band.heading', l: 'العنوان' },
+      { p: 'band.text', l: 'النص', type: 'textarea' },
+      { p: 'band.cta', l: 'زرار الواتساب' },
+      { p: 'band.cta2', l: 'الزرار التاني' }
+    ]},
+    { id: 'footer', title: 'الفوتر', fields: [
+      { p: 'footer.about', l: 'السطر تحت الاسم' },
+      { p: 'footer.copyright', l: 'حقوق النشر' }
+    ]},
+    { id: 'faq', title: 'أسئلة شائعة (اختياري)', fields: [
+      { p: 'faq.eyebrow', l: 'السطر الصغير' },
+      { p: 'faq.heading', l: 'العنوان' }
+    ]}
+  ];
+
+  const ICON_OPTIONS = [
+    ['computer', 'كمبيوتر'], ['table', 'جدول'], ['chart', 'رسم بياني'], ['code', 'كود'],
+    ['check', 'صح'], ['pin', 'مكان'], ['chat', 'محادثة'], ['star', 'نجمة'], ['screen', 'شاشة'], ['project', 'مشروع']
+  ];
+
+  /* ---------- render form ---------- */
+  function fieldHTML(f) {
+    const v = get(f.p);
+    if (f.type === 'list') {
+      const arr = Array.isArray(v) ? v : [];
+      return '<div class="f"><label>' + esc(f.l) + '</label>' +
+        '<textarea data-path="' + f.p + '" data-kind="list">' + esc(arr.join('\n')) + '</textarea>' +
+        (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
+    }
+    if (f.type === 'textarea') {
+      return '<div class="f"><label>' + esc(f.l) + '</label>' +
+        '<textarea data-path="' + f.p + '">' + esc(v || '') + '</textarea>' +
+        (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
+    }
+    return '<div class="f"><label>' + esc(f.l) + '</label>' +
+      '<input type="' + (f.type === 'url' ? 'url' : 'text') + '" dir="auto" data-path="' + f.p + '" value="' + esc(v || '') + '">' +
+      (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
+  }
+
+  function itemsHTML(kind) {
+    const list = (get(kind + '.items') || []);
+    let out = '<div class="grp"><h3><i></i>' + (kind === 'courses' ? 'الكروت (كورسات)' : kind === 'why' ? 'النقط (ليه إحنا)' : kind === 'how' ? 'الخطوات' : 'الأسئلة') + '</h3>';
+    list.forEach((it, i) => {
+      out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || it.q || '') + '</b>' +
+        '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
+      if (kind === 'courses') {
+        out += row('الاسم', kind, i, 'title') + row('السطر اللاتيني', kind, i, 'latin') +
+          '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
+          ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+          '</select></div>' +
+          row('السعر (اختياري)', kind, i, 'price', 'سيبه فاضي ومش هيظهر') +
+          '<div class="f"><label>النقط (كل نقطة في سطر)</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="bullets" data-kind="list">' +
+          esc((it.bullets || []).join('\n')) + '</textarea></div>';
+      } else if (kind === 'why') {
+        out += row('العنوان', kind, i, 'title') +
+          '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
+          ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+          '</select></div>' +
+          '<div class="f"><label>النص</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="text">' + esc(it.text || '') + '</textarea></div>';
+      } else if (kind === 'how') {
+        out += row('العنوان', kind, i, 'title') +
+          '<div class="f"><label>النص</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="text">' + esc(it.text || '') + '</textarea></div>';
+      } else {
+        out += row('السؤال', kind, i, 'q') +
+          '<div class="f"><label>الإجابة</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="a">' + esc(it.a || '') + '</textarea></div>';
+      }
+      out += '</div>';
+    });
+    out += '<button class="mini" data-add="' + kind + '">+ إضافة</button></div>';
+    return out;
+  }
+  function row(label, kind, i, key, hint) {
+    return '<div class="f"><label>' + esc(label) + '</label><input type="text" dir="auto" data-item="' + kind + '" data-i="' + i +
+      '" data-key="' + key + '" value="' + esc(get(kind + '.items.' + i + '.' + key) || '') + '">' +
+      (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+  }
+
+  function renderForm() {
+    let html = '';
+    GROUPS.forEach(g => {
+      html += '<div class="grp" id="grp-' + g.id + '"><h3><i></i>' + esc(g.title) + '</h3>' +
+        g.fields.map(fieldHTML).join('') + '</div>';
+      if (g.id === 'courses') html += itemsHTML('courses');
+      if (g.id === 'why') html += itemsHTML('why');
+      if (g.id === 'how') html += itemsHTML('how');
+      if (g.id === 'faq') html += itemsHTML('faq');
+    });
+    $('form').innerHTML = html;
+    $('chips').innerHTML = GROUPS.map(g => '<button class="chip" data-goto="grp-' + g.id + '">' + esc(g.title) + '</button>').join('');
+  }
+
+  /* ---------- preview ---------- */
+  let t = null;
+  function pushPreview() {
+    const f = $('frame');
+    if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage({ type: 'et-data', data: data }, '*'); } catch (e) {}
+  }
+  function schedulePreview() {
+    clearTimeout(t);
+    t = setTimeout(pushPreview, 180);
+  }
+  function saveDraft() {
+    try { localStorage.setItem('et-draft', JSON.stringify(data)); } catch (e) {}
+    dirty = true;
+    $('draftPill').style.display = '';
+    $('statusLine').textContent = 'آخر تعديل: ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.dataset && el.dataset.path) {
+      const p = el.dataset.path;
+      const v = el.dataset.kind === 'list'
+        ? el.value.split('\n').map(s => s.trim()).filter(Boolean)
+        : el.value;
+      set(p, v);
+      schedulePreview(); saveDraft();
+    } else if (el.dataset && el.dataset.item) {
+      const { item: kind, key } = el.dataset;
+      const i = Number(el.dataset.i);
+      const v = el.dataset.kind === 'list'
+        ? el.value.split('\n').map(s => s.trim()).filter(Boolean)
+        : el.value;
+      data[kind].items[i][key] = v;
+      schedulePreview(); saveDraft();
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset && el.dataset.item && el.dataset.key === 'icon') {
+      data[el.dataset.item].items[Number(el.dataset.i)].icon = el.value;
+      schedulePreview(); saveDraft();
+    }
+  });
+
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-goto]');
+    if (g) { const n = $(g.dataset.goto); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const kind = add.dataset.add;
+      const blank = kind === 'courses' ? { title: 'كورس جديد', latin: '', icon: 'computer', price: '', bullets: [] }
+        : kind === 'why' ? { icon: 'check', title: 'عنوان جديد', text: '' }
+        : kind === 'how' ? { title: 'خطوة جديدة', text: '' }
+        : { q: 'سؤال جديد', a: '' };
+      data[kind].items = data[kind].items || [];
+      data[kind].items.push(blank);
+      renderForm(); schedulePreview(); saveDraft();
+      return;
+    }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const kind = del.dataset.del, i = Number(del.dataset.i);
+      if (confirm('تحذفي العنصر ده من الصفحة؟')) {
+        data[kind].items.splice(i, 1);
+        renderForm(); schedulePreview(); saveDraft();
+      }
+    }
+  });
+
+  /* ---------- actions ---------- */
+  $('btnDownload').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('نزّلنا data.json — ارفعيه على جيت هاب');
+  });
+
+  $('btnReset').addEventListener('click', () => {
+    if (!confirm('هترجعي كل حاجة زي ما كانت في النسخة الأصلية. متأكدة؟')) return;
+    data = clone(ORIGINAL);
+    try { localStorage.removeItem('et-draft'); } catch (e) {}
+    dirty = false;
+    $('draftPill').style.display = 'none';
+    $('statusLine').textContent = 'رجعت للنسخة الأصلية';
+    renderForm(); pushPreview();
+    toast('رجعت النسخة الأصلية');
+  });
+
+  $('btnReload').addEventListener('click', () => { $('frame').src = 'index.html?preview=1&t=' + Date.now(); });
+
+  $('btnMobile').addEventListener('click', () => $('frameHolder').classList.add('mobile'));
+  $('btnDesktop').addEventListener('click', () => $('frameHolder').classList.remove('mobile'));
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg; el.classList.add('on');
+    setTimeout(() => el.classList.remove('on'), 2600);
+  }
+
+  /* ---------- publish seam (direct mode, not configured yet) ----------
+     When a safe connection is set up, define window.ETDashboard.publish =
+     async function(data){ ... } and enable the button. The page must never
+     hold a GitHub token in its own source. */
+  window.ETDashboard = {
+    getData: () => clone(data),
+    setData: d => { data = clone(d); renderForm(); pushPreview(); saveDraft(); },
+    original: () => clone(ORIGINAL),
+    publish: null
+  };
+
+  /* ---------- boot ---------- */
+  renderForm();
+  $('frame').addEventListener('load', () => { pushPreview(); });
+  fetch('data.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d) { data = d; renderForm(); }
+      try {
+        const draft = JSON.parse(localStorage.getItem('et-draft') || 'null');
+        if (draft && confirm('فيه تعديلات كنتي عملتيها ومحفوظة في المتصفح. تحبي نكمل منها؟')) {
+          data = draft; renderForm(); dirty = true; $('draftPill').style.display = '';
+        }
+      } catch (e) {}
+      $('statusLine').textContent = dirty ? 'شغالة على تعديلات محفوظة في المتصفح' : 'جاهزة للتعديل';
+      pushPreview();
+    })
+    .catch(() => {
+      $('statusLine').textContent = 'مقدرتش أقرا data.json — شغالة على النسخة الأصلية';
+      pushPreview();
+    });
+})();
+</script>
+</body>
+</html>
