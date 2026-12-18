@@ -14,7 +14,7 @@
     "email": ""
   },
   "hero": {
-    "line": "كورسات البرمجة والتحول الرقمي وتحليل البيانات في الأقصر",
+    "line": "كل ما يخص البرمجة والتحول الرقمي وتحليل البيانات موجود في Expert Tech",
     "availability": "الكورسات متاحة أونلاين وأوف لاين",
     "waMessage": "مرحبًا Expert Tech، عايز أعرف تفاصيل الكورسات والمواعيد."
   },
@@ -28,27 +28,27 @@
     "note": "",
     "items": [
       {
-        "title": "كورس الكمبيوتر من الصفر",
+        "title": "Computer Skills",
         "desc": "من أول ما تمسكي الماوس لحد الملفات والإنترنت، خطوة بخطوة.",
         "icon": "computer"
       },
       {
-        "title": "Excel بيزيك",
+        "title": "Excel Basic",
         "desc": "الجداول والمعادلات والتنسيقات اللي محتاجاها في أي شغل.",
         "icon": "table"
       },
       {
-        "title": "Excel أدفانسد",
+        "title": "Excel Advanced",
         "desc": "معادلات متقدمة وجداول محورية وتقارير تطلّعي شغلك بسرعة.",
         "icon": "gauge"
       },
       {
-        "title": "تحليل البيانات (Excel / Power BI / Python)",
+        "title": "Data Analysis (Excel / Power BI / Python)",
         "desc": "تنظيم البيانات وتحويلها لتقارير ورسومات تفهمي منها القرار.",
         "icon": "chart"
       },
       {
-        "title": "ماركتنج",
+        "title": "Marketing",
         "desc": "أساسيات التسويق والمحتوى وإدارة صفحات السوشيال ميديا.",
         "icon": "megaphone"
       }
