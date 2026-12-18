@@ -84,45 +84,6 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .sec-pad{padding:34px 0}
 #register{padding-top:20px}
 
-/* ---------- courses ---------- */
-.courses-sec{padding:30px 0 6px}
-.sec-head{text-align:center;max-width:620px;margin:0 auto 22px}
-.sec-head h2{font-size:clamp(23px,3.2vw,30px)}
-.sec-head p{color:var(--muted);font-size:15px;margin-top:8px}
-.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto}
-.course{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;
-  min-height:78px;padding:16px 18px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
-  border:1px solid var(--line);
-  opacity:0;transform:translateY(14px);
-  transition:opacity .5s ease,transform .5s ease,border-color .26s ease,box-shadow .26s ease,background .26s ease}
-.course.in{opacity:1;transform:none}
-.course::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(43,124,255,.22),transparent 62%);
-  opacity:0;transition:opacity .32s ease}
-.course .c-ico{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(43,124,255,.24),rgba(123,77,255,.18));
-  border:1px solid rgba(43,124,255,.34);
-  transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease}
-.course .c-ico svg{width:22px;height:22px;color:#9fc0ff}
-.course h3{position:relative;flex:1 1 auto;min-width:0;font-size:17px;line-height:1.4;
-  text-align:start;overflow-wrap:break-word}
-.course:nth-child(2) .c-ico{background:linear-gradient(150deg,rgba(37,208,230,.22),rgba(43,124,255,.16));border-color:rgba(37,208,230,.34)}
-.course:nth-child(2) .c-ico svg{color:#8fe6f2}
-.course:nth-child(3) .c-ico{background:linear-gradient(150deg,rgba(246,200,90,.2),rgba(123,77,255,.16));border-color:rgba(246,200,90,.32)}
-.course:nth-child(3) .c-ico svg{color:#f6d489}
-.course:nth-child(4) .c-ico{background:linear-gradient(150deg,rgba(123,77,255,.26),rgba(43,124,255,.18))}
-.course:nth-child(4) .c-ico svg{color:#c1aaff}
-.course:nth-child(5) .c-ico{background:linear-gradient(150deg,rgba(37,211,102,.2),rgba(43,124,255,.14));border-color:rgba(37,211,102,.3)}
-.course:nth-child(5) .c-ico svg{color:#8ee6ae}
-.course:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 7px)}
-/* hover comes last so it wins over .course.in */
-.course:hover{transform:translateY(-4px);border-color:rgba(43,124,255,.45);
-  background:linear-gradient(180deg,rgba(43,124,255,.12),rgba(255,255,255,.03));
-  box-shadow:0 26px 50px -30px rgba(43,124,255,.9)}
-.course:hover::after{opacity:1}
-.course:hover .c-ico{transform:scale(1.06) rotate(-3deg);box-shadow:0 12px 26px -14px rgba(43,124,255,.95);
-  border-color:rgba(43,124,255,.6)}
-
 /* ---------- form ---------- */
 .form-wrap{max-width:620px;margin:0 auto;padding:0 22px}
 .form-card{padding:26px 24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
@@ -135,8 +96,10 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16px;color:#fff;
   background:rgba(3,6,20,.72);border:1px solid var(--line-2);border-radius:12px;padding:13px 15px;
   transition:border-color .15s,box-shadow .15s;appearance:none}
-.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3abd0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:left 14px center;background-size:17px;padding-inline-start:38px}
+.field select{cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2382b4ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 13px center;background-size:20px;
+  padding-inline-start:44px;padding-inline-end:15px;font-weight:700}
 .field textarea{min-height:88px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#6f78a0}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(43,124,255,.75);
@@ -152,15 +115,12 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .course{opacity:1;transform:none;transition:none}
   .rv{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
 
 @media(max-width:900px){
   .sec-pad{padding:26px 0}
-  .courses{grid-template-columns:1fr}
-  .course:last-child:nth-child(odd){width:auto}
 }
 @media(max-width:640px){
   body{font-size:16px}
@@ -173,9 +133,6 @@ bdi{direction:ltr;unicode-bidi:isolate}
   .hero-logo{width:88px;height:88px;margin-bottom:18px}
   .form-wrap{padding:0 17px}
   .form-card{padding:22px 18px;border-radius:20px}
-  .course{padding:14px 15px;min-height:70px;gap:12px}
-  .course h3{font-size:15.5px}
-  .course .c-ico{width:40px;height:40px;border-radius:12px}
   .contact-row{padding:0 0 38px}
   .c-btn{width:52px;height:52px}
 }

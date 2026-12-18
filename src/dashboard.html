@@ -119,10 +119,7 @@
       { p: 'actions.call', l: 'اسم أيقونة الاتصال', hint: 'مش بيظهر على الشاشة' },
       { p: 'actions.facebook', l: 'اسم أيقونة فيسبوك', hint: 'مش بيظهر على الشاشة' }
     ]},
-    { id: 'courses', title: 'الكورسات', fields: [
-      { p: 'courses.heading', l: 'عنوان القسم' },
-      { p: 'courses.note', l: 'سطر تحت العنوان (اختياري)', type: 'textarea' }
-    ]},
+    { id: 'courses', title: 'كورسات الفورم', fields: [] },
     { id: 'form', title: 'فورم الحجز', fields: [
       { p: 'form.heading', l: 'عنوان الفورم' },
       { p: 'form.intro', l: 'الوصف', type: 'textarea' },
@@ -178,14 +175,11 @@
 
   function itemsHTML(kind) {
     const list = (get(kind + '.items') || []);
-    let out = '<div class="grp"><h3><i></i>الكروت</h3>';
+    let out = '<div class="grp"><h3><i></i>قائمة الكورسات في الفورم</h3>';
     list.forEach((it, i) => {
       out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || '') + '</b>' +
         '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
-      out += row('اسم الكورس', kind, i, 'title') +
-        '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
-        ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
-        '</select></div>';
+      out += row('اسم الكورس', kind, i, 'title');
       out += '</div>';
     });
     out += '<button class="mini" data-add="' + kind + '">+ إضافة كورس</button></div>';
@@ -251,7 +245,7 @@
     if (add) {
       const kind = add.dataset.add;
       data[kind].items = data[kind].items || [];
-      data[kind].items.push({ title: 'كورس جديد', icon: 'computer' });
+      data[kind].items.push({ title: 'كورس جديد' });
       renderForm(); schedulePreview(); saveDraft();
       return;
     }

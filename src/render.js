@@ -73,26 +73,9 @@
       ' aria-label="' + esc(act.facebook || 'فيسبوك') + '" title="' + esc(act.facebook || 'فيسبوك') + '">' + svg(FB, true) + '</a>');
     set('contactIcons', icons.join(''));
 
-    /* courses */
+    /* courses: dropdown options only — no cards on the page */
     var co = d.courses || {};
-    txt('coursesHeading', co.heading);
-    txt('coursesNote', co.note);
-    hide('coursesNote', !co.note);
     var items = Array.isArray(co.items) ? co.items : [];
-    set('coursesGrid', items.map(function (it, i) {
-      return '<article class="course" style="--i:' + i + '">' +
-        '<span class="c-ico" aria-hidden="true">' + svg(I[it.icon] || I.computer) + '</span>' +
-        '<h3 dir="auto">' + esc(it.title) + '</h3>' +
-      '</article>';
-    }).join(''));
-    var cards = document.querySelectorAll('.course');
-    Array.prototype.forEach.call(cards, function (card, i) {
-      card.style.transitionDelay = (i * 70) + 'ms';
-      setTimeout(function () { card.classList.add('in'); }, 40 + i * 70);
-    });
-    setTimeout(function () {
-      Array.prototype.forEach.call(cards, function (card) { card.style.transitionDelay = ''; });
-    }, 1100);
 
     /* form */
     txt('formHeading', f.heading);
@@ -138,7 +121,7 @@
     });
     /* safety net: never leave a section invisible if the observer never fires */
     setTimeout(function () {
-      document.querySelectorAll('.rv, .course').forEach(function (n) { n.classList.add('in'); });
+      document.querySelectorAll('.rv').forEach(function (n) { n.classList.add('in'); });
     }, 1400);
   }
 
@@ -166,14 +149,6 @@
     var url = wa(lines.join('\n'));
     var w = window.open(url, '_blank');
     if (!w) window.location.href = url;
-  });
-
-  document.addEventListener('mousemove', function (ev) {
-    var card = ev.target.closest ? ev.target.closest('.course') : null;
-    if (!card) return;
-    var r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', Math.round(ev.clientX - r.left) + 'px');
-    card.style.setProperty('--my', Math.round(ev.clientY - r.top) + 'px');
   });
 
   window.addEventListener('message', function (e) {
