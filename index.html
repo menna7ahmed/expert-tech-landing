@@ -130,6 +130,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
   background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.32);border-radius:10px;padding:10px 13px}
 .form-err.on{display:block}
 
+.nw{white-space:nowrap}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -291,7 +292,11 @@ bdi{direction:ltr;unicode-bidi:isolate}
     /* hero */
     txt('heroName', brand.name);
     txt('heroTagline', brand.tagline);
-    txt('heroLine', hero.line);
+    var bn = brand.name || 'Expert Tech';
+    var hl = esc(hero.line);
+    var nw = '<span class="nw">' + esc(bn) + '</span>';
+    var lineEl = el('heroLine');
+    if (lineEl) lineEl.innerHTML = hl.split(esc(bn)).join(nw);
     var avail = el('heroAvail');
     if (avail) avail.innerHTML = '<span class="dot"></span><span>' + esc(hero.availability) + '</span>';
     hide('heroAvail', !hero.availability);
