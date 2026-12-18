@@ -83,7 +83,6 @@
       return '<article class="course" style="--i:' + i + '">' +
         '<span class="c-ico" aria-hidden="true">' + svg(I[it.icon] || I.computer) + '</span>' +
         '<h3 dir="auto">' + esc(it.title) + '</h3>' +
-        (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
       '</article>';
     }).join(''));
     var cards = document.querySelectorAll('.course');

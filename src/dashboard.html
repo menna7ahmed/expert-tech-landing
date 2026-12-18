@@ -183,7 +183,6 @@
       out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || '') + '</b>' +
         '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
       out += row('اسم الكورس', kind, i, 'title') +
-        '<div class="f"><label>السطر تحت الاسم</label><textarea data-item="' + kind + '" data-i="' + i + '" data-key="desc">' + esc(it.desc || '') + '</textarea></div>' +
         '<div class="f"><label>الأيقونة</label><select data-item="' + kind + '" data-i="' + i + '" data-key="icon">' +
         ICON_OPTIONS.map(o => '<option value="' + o[0] + '"' + (it.icon === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
         '</select></div>';
@@ -252,7 +251,7 @@
     if (add) {
       const kind = add.dataset.add;
       data[kind].items = data[kind].items || [];
-      data[kind].items.push({ title: 'كورس جديد', desc: '', icon: 'computer' });
+      data[kind].items.push({ title: 'كورس جديد', icon: 'computer' });
       renderForm(); schedulePreview(); saveDraft();
       return;
     }
