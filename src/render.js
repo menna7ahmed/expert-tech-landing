@@ -86,6 +86,14 @@
         (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
       '</article>';
     }).join(''));
+    var cards = document.querySelectorAll('.course');
+    Array.prototype.forEach.call(cards, function (card, i) {
+      card.style.transitionDelay = (i * 70) + 'ms';
+      setTimeout(function () { card.classList.add('in'); }, 40 + i * 70);
+    });
+    setTimeout(function () {
+      Array.prototype.forEach.call(cards, function (card) { card.style.transitionDelay = ''; });
+    }, 1100);
 
     /* form */
     txt('formHeading', f.heading);
@@ -131,7 +139,7 @@
     });
     /* safety net: never leave a section invisible if the observer never fires */
     setTimeout(function () {
-      document.querySelectorAll('.rv').forEach(function (n) { n.classList.add('in'); });
+      document.querySelectorAll('.rv, .course').forEach(function (n) { n.classList.add('in'); });
     }, 1400);
   }
 

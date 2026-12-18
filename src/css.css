@@ -93,22 +93,16 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .course{position:relative;overflow:hidden;padding:20px 18px;border-radius:18px;
   background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
   border:1px solid var(--line);
-  animation:cardIn .55s cubic-bezier(.2,.7,.3,1) backwards;
-  animation-delay:calc(var(--i,0) * 70ms);
-  transition:transform .26s cubic-bezier(.4,0,.2,1),border-color .26s ease,box-shadow .26s ease,background .26s ease}
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease,border-color .26s ease,box-shadow .26s ease,background .26s ease}
+.course.in{opacity:1;transform:none}
 .course::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(43,124,255,.22),transparent 62%);
   opacity:0;transition:opacity .32s ease}
-.course:hover{transform:translateY(-4px);border-color:rgba(43,124,255,.45);
-  background:linear-gradient(180deg,rgba(43,124,255,.12),rgba(255,255,255,.03));
-  box-shadow:0 26px 50px -30px rgba(43,124,255,.9)}
-.course:hover::after{opacity:1}
 .course .c-ico{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
   margin-bottom:14px;background:linear-gradient(150deg,rgba(43,124,255,.24),rgba(123,77,255,.18));
   border:1px solid rgba(43,124,255,.34);
   transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease}
-.course:hover .c-ico{transform:scale(1.06) rotate(-3deg);box-shadow:0 12px 26px -14px rgba(43,124,255,.95);
-  border-color:rgba(43,124,255,.6)}
 .course .c-ico svg{width:22px;height:22px;color:#9fc0ff}
 .course h3{position:relative;font-size:17px;line-height:1.45}
 .course p{position:relative;color:var(--muted);font-size:14px;line-height:1.65;margin-top:6px}
@@ -121,7 +115,13 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .course:nth-child(5) .c-ico{background:linear-gradient(150deg,rgba(37,211,102,.2),rgba(43,124,255,.14));border-color:rgba(37,211,102,.3)}
 .course:nth-child(5) .c-ico svg{color:#8ee6ae}
 .course:last-child:nth-child(odd){grid-column:1 / -1}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* hover comes last so it wins over .course.in */
+.course:hover{transform:translateY(-4px);border-color:rgba(43,124,255,.45);
+  background:linear-gradient(180deg,rgba(43,124,255,.12),rgba(255,255,255,.03));
+  box-shadow:0 26px 50px -30px rgba(43,124,255,.9)}
+.course:hover::after{opacity:1}
+.course:hover .c-ico{transform:scale(1.06) rotate(-3deg);box-shadow:0 12px 26px -14px rgba(43,124,255,.95);
+  border-color:rgba(43,124,255,.6)}
 
 /* ---------- form ---------- */
 .form-wrap{max-width:620px;margin:0 auto;padding:0 22px}
@@ -152,7 +152,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .course{animation:none}
+  .course{opacity:1;transform:none;transition:none}
   .rv{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
