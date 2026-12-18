@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة تحكم Expert Tech</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="https://menna7ahmed.github.io/expert-tech-landing/logo.jpg">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+
 :root{
   --ink:#070b1c; --panel:#0d1430; --panel2:#111a3c; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.18);
   --blue:#2b7cff; --violet:#7b4dff; --cyan:#25d0e6; --green:#25d366; --danger:#ff6b6b;
@@ -100,12 +101,13 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
   .preview-wrap{height:70vh;order:-1}
   .form-scroll{max-height:none}
 }
+
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <img src="https://menna7ahmed.github.io/expert-tech-landing/logo.jpg" alt="">
+  <img src="logo.jpg" alt="">
   <div>
     <div class="tt">لوحة تحكم Expert Tech</div>
     <div class="ts" id="statusLine">بتجهّز…</div>
@@ -115,78 +117,50 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
 </div>
 
 <div class="layout">
-  <!-- ============ FORM ============ -->
   <div class="pane">
     <div class="pane-head">تعديل بيانات الصفحة</div>
     <div class="chips" id="chips"></div>
     <div class="form-scroll" id="form"></div>
     <div class="actions">
-      <button class="btn btn-primary" id="btnPublishMain">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-        حفظ ونشر على الموقع
+      <button class="btn btn-green" id="btnDownload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+        تحميل data.json
       </button>
-      <button class="btn btn-ghost" id="btnDownload">تحميل data.json</button>
       <button class="btn btn-ghost" id="btnReload">إعادة تحميل المعاينة</button>
       <button class="btn btn-danger" id="btnReset">استرجاع النسخة الأصلية</button>
     </div>
   </div>
 
-  <!-- ============ PREVIEW + PUBLISH ============ -->
   <div>
     <div class="pane preview-wrap">
       <div class="preview-bar">
         <b style="font-size:13.5px">معاينة مباشرة</b>
-        <span class="url" id="previewUrl">index.html</span>
+        <span class="url">index.html</span>
         <button class="mini" id="btnMobile">موبايل</button>
         <button class="mini" id="btnDesktop">ديسكتوب</button>
-        <a class="mini" href="https://menna7ahmed.github.io/expert-tech-landing/" target="_blank" rel="noopener">فتح الصفحة</a>
+        <a class="mini" href="index.html" target="_blank" rel="noopener">فتح الصفحة</a>
       </div>
       <div class="frame-holder" id="frameHolder">
-        <iframe id="frame" src="https://menna7ahmed.github.io/expert-tech-landing/?preview=1" title="معاينة"></iframe>
+        <iframe id="frame" src="index.html?preview=1" title="معاينة"></iframe>
       </div>
     </div>
 
     <div class="pane" style="margin-top:16px">
       <div class="pane-head">النشر على الموقع</div>
-
-      <div class="card-note" id="pubNoToken">
-        <b>عشان أي تعديل ينزل على الموقع فورًا، محتاجين نربط حساب جيت هاب مرة واحدة بس.</b>
-        <div style="margin-top:10px;color:#c3cbe8">الخطوات — مرة واحدة، ومش هتتكرر:</div>
+      <div class="card-note">
+        <b>عدّلي، دوسي «تحميل data.json»، وارفعي الملف على جيت هاب.</b>
         <ol class="steps">
-          <li>افتحي صفحة إنشاء المفتاح:
-            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء مفتاح جديد على جيت هاب</a>
+          <li>دوسي <b>تحميل data.json</b> — الملف هينزل على جهازك.</li>
+          <li>افتحي لينك الرفع:
+            <a href="https://github.com/menna7ahmed/expert-tech-landing/upload/main" target="_blank" rel="noopener">رفع ملف على الريبو</a>
           </li>
-          <li>في خانة <b>Token name</b> اكتبي: <code>expert-tech-dashboard</code></li>
-          <li>في <b>Expiration</b> اختاري مدة، مثلًا <code>90 days</code></li>
-          <li>في <b>Repository access</b> اختاري <b>Only select repositories</b> وبعدين <b>menna7ahmed/expert-tech-landing</b></li>
-          <li>في <b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b> اختاري <b>Read and write</b></li>
-          <li>دوسي <b>Generate token</b> وانسخي المفتاح اللي هيظهر (بيظهر مرة واحدة بس، فانسخيه على طول).</li>
-          <li>ارجعي هنا، الصقي المفتاح في الخانة اللي تحت، ودوسي <b>حفظ المفتاح</b>.</li>
+          <li>اسحبي ملف <code>data.json</code> في الصفحة (أو دوسي Choose your files واختاريه)، وبعدين <b>Commit changes</b>.</li>
+          <li>استني دقيقة تقريبًا، واعملي Refresh للموقع — التعديلات هتظهر.</li>
         </ol>
-        <div class="token-row">
-          <input type="password" id="tokenInput" dir="ltr" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
-          <button class="btn btn-green" id="btnSaveToken">حفظ المفتاح</button>
-        </div>
         <div class="warn">
-          <span>🔒</span>
-          <span>المفتاح بيتحفظ على جهازك في المتصفح بس. مش بيترفع على الموقع، ومش بيتبعت لأي مكان غير جيت هاب نفسه.</span>
+          <span>⚠️</span>
+          <span>لازم اسم الملف <code>data.json</code> بالظبط، وهو بيرفع في نفس مكان الملف القديم فبيستبدله.</span>
         </div>
-      </div>
-
-      <div class="card-note hide" id="pubReady">
-        <div class="pub-state"><span class="ok-dot"></span> متصل بجيت هاب — أي حفظ هينزل على الموقع</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-          <button class="btn btn-primary" id="btnPublish">حفظ ونشر على الموقع</button>
-          <button class="btn btn-ghost" id="btnTestToken">اختبار الاتصال</button>
-          <button class="btn btn-danger" id="btnClearToken">مسح المفتاح من الجهاز</button>
-        </div>
-        <div class="pub-status" id="pubStatus"></div>
-      </div>
-
-      <div class="card-note" style="border-top:1px solid var(--line)">
-        <b>نسخة احتياطية:</b> لو حصلت مشكلة في النت أو في المفتاح، تقدري تنزّلي ملف <code>data.json</code> وترفعيه بنفسك على
-        <a href="https://github.com/menna7ahmed/expert-tech-landing/upload/main" target="_blank" rel="noopener">صفحة الرفع</a>.
-        <div style="margin-top:10px"><button class="btn btn-ghost" id="btnDownload2">تحميل data.json</button></div>
       </div>
     </div>
   </div>
@@ -203,16 +177,6 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
   let dirty = false;
   const $ = id => document.getElementById(id);
 
-  /* Where the live page reads its data from (used to confirm a save landed). */
-  const LIVE_DATA_URL = 'https://menna7ahmed.github.io/expert-tech-landing/data.json';
-
-  /* Two hosts: the Apps Script web app (google.script.run available) or the
-     static page on GitHub Pages (fetch + download fallback). */
-  function APPS() {
-    try { return !!(window.google && window.google.script && window.google.script.run); } catch (e) { return false; }
-  }
-
-  /* ---------- paths ---------- */
   function get(p) { return p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), data); }
   function set(p, v) {
     const ks = p.split('.'); let o = data;
@@ -221,7 +185,6 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-  /* ---------- schema: every plain field on the page ---------- */
   const GROUPS = [
     { id: 'brand', title: 'الهوية والشعار', fields: [
       { p: 'brand.name', l: 'اسم الأكاديمية' },
@@ -319,7 +282,6 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     ['check', 'صح'], ['pin', 'مكان'], ['chat', 'محادثة'], ['star', 'نجمة'], ['screen', 'شاشة'], ['project', 'مشروع']
   ];
 
-  /* ---------- render form ---------- */
   function fieldHTML(f) {
     const v = get(f.p);
     if (f.type === 'list') {
@@ -338,9 +300,16 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
       (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>';
   }
 
+  function row(label, kind, i, key, hint) {
+    return '<div class="f"><label>' + esc(label) + '</label><input type="text" dir="auto" data-item="' + kind + '" data-i="' + i +
+      '" data-key="' + key + '" value="' + esc(get(kind + '.items.' + i + '.' + key) || '') + '">' +
+      (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+  }
+
   function itemsHTML(kind) {
     const list = (get(kind + '.items') || []);
-    let out = '<div class="grp"><h3><i></i>' + (kind === 'courses' ? 'الكروت (كورسات)' : kind === 'why' ? 'النقط (ليه إحنا)' : kind === 'how' ? 'الخطوات' : 'الأسئلة') + '</h3>';
+    const label = kind === 'courses' ? 'الكروت (كورسات)' : kind === 'why' ? 'النقط (ليه إحنا)' : kind === 'how' ? 'الخطوات' : 'الأسئلة';
+    let out = '<div class="grp"><h3><i></i>' + label + '</h3>';
     list.forEach((it, i) => {
       out += '<div class="item"><div class="item-head"><b>' + (i + 1) + '. ' + esc(it.title || it.q || '') + '</b>' +
         '<button class="mini del" data-del="' + kind + '" data-i="' + i + '">حذف</button></div>';
@@ -370,11 +339,6 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     out += '<button class="mini" data-add="' + kind + '">+ إضافة</button></div>';
     return out;
   }
-  function row(label, kind, i, key, hint) {
-    return '<div class="f"><label>' + esc(label) + '</label><input type="text" dir="auto" data-item="' + kind + '" data-i="' + i +
-      '" data-key="' + key + '" value="' + esc(get(kind + '.items.' + i + '.' + key) || '') + '">' +
-      (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
-  }
 
   function renderForm() {
     let html = '';
@@ -390,17 +354,14 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     $('chips').innerHTML = GROUPS.map(g => '<button class="chip" data-goto="grp-' + g.id + '">' + esc(g.title) + '</button>').join('');
   }
 
-  /* ---------- preview ---------- */
   let t = null;
   function pushPreview() {
     const f = $('frame');
     if (!f || !f.contentWindow) return;
     try { f.contentWindow.postMessage({ type: 'et-data', data: data }, '*'); } catch (e) {}
   }
-  function schedulePreview() {
-    clearTimeout(t);
-    t = setTimeout(pushPreview, 180);
-  }
+  function schedulePreview() { clearTimeout(t); t = setTimeout(pushPreview, 180); }
+
   function saveDraft() {
     try { localStorage.setItem('et-draft', JSON.stringify(data)); } catch (e) {}
     dirty = true;
@@ -408,23 +369,20 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     $('statusLine').textContent = 'آخر تعديل: ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
   }
 
-  /* ---------- events ---------- */
   document.addEventListener('input', e => {
     const el = e.target;
     if (el.dataset && el.dataset.path) {
-      const p = el.dataset.path;
       const v = el.dataset.kind === 'list'
         ? el.value.split('\n').map(s => s.trim()).filter(Boolean)
         : el.value;
-      set(p, v);
+      set(el.dataset.path, v);
       schedulePreview(); saveDraft();
     } else if (el.dataset && el.dataset.item) {
-      const { item: kind, key } = el.dataset;
       const i = Number(el.dataset.i);
       const v = el.dataset.kind === 'list'
         ? el.value.split('\n').map(s => s.trim()).filter(Boolean)
         : el.value;
-      data[kind].items[i][key] = v;
+      data[el.dataset.item].items[i][el.dataset.key] = v;
       schedulePreview(); saveDraft();
     }
   });
@@ -462,9 +420,8 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     }
   });
 
-  /* ---------- actions ---------- */
   $('btnDownload').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const blob = new Blob([ETDashboard.json()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'data.json';
@@ -482,11 +439,9 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     $('statusLine').textContent = 'رجعت للنسخة الأصلية';
     renderForm(); pushPreview();
     toast('رجعت النسخة الأصلية');
-    if (APPS()) { appsSave(); }
   });
 
-  $('btnReload').addEventListener('click', () => { $('frame').src = 'https://menna7ahmed.github.io/expert-tech-landing/?preview=1&t=' + Date.now(); });
-
+  $('btnReload').addEventListener('click', () => { $('frame').src = 'index.html?preview=1&t=' + Date.now(); });
   $('btnMobile').addEventListener('click', () => $('frameHolder').classList.add('mobile'));
   $('btnDesktop').addEventListener('click', () => $('frameHolder').classList.remove('mobile'));
 
@@ -496,247 +451,15 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
     setTimeout(() => el.classList.remove('on'), 2600);
   }
 
-  /* ---------- publish seam (direct mode, not configured yet) ----------
-     When a safe connection is set up, define window.ETDashboard.publish =
-     async function(data){ ... } and enable the button. The page must never
-     hold a GitHub token in its own source. */
-  /* ---------- GitHub direct publish ----------
-     The token is typed by the user, kept in this browser's localStorage only,
-     and sent exclusively to api.github.com. It is never written into the page,
-     the repo, or any other endpoint. */
-  const REPO = 'menna7ahmed/expert-tech-landing';
-  const FILE = 'data.json';
-  const TOKEN_KEY = 'et-gh-token';
-  const API = 'https://api.github.com';
-
-  function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
-  function setToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
-  function dropToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
-
-  function b64(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
-    return btoa(bin);
-  }
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-  function pubStatus(msg, cls, html) {
-    const el = $('pubStatus');
-    if (!el) return;
-    el.className = 'pub-status' + (cls ? ' ' + cls : '');
-    if (html) el.innerHTML = msg; else el.textContent = msg;
-  }
-  function apiError(status, body) {
-    if (status === 401) return 'المفتاح مش مقبول — يمكن يكون غلط أو انتهت صلاحيته. اعملي مفتاح جديد بالخطوات اللي فوق.';
-    if (status === 403) return 'المفتاح مالوش صلاحية كتابة على الريبو. راجعي إن Contents = Read and write.';
-    if (status === 404) return 'جيت هاب مش لاقي الريبو بالمفتاح ده — راجعي إنك اختارتي menna7ahmed/expert-tech-landing في خطوة رقم ٤.';
-    if (status === 409) return 'حصل تعارض بسيط مع تعديل تاني. دوسي حفظ تاني.';
-    if (status === 422) return 'جيت هاب رفض الملف. جرّبي تاني.';
-    const m = body && body.message ? ' (' + body.message + ')' : '';
-    return 'جيت هاب رجّع خطأ رقم ' + status + m + '. جرّبي تاني بعد شوية.';
-  }
-  async function gh(path, method, payload) {
-    const headers = {
-      'Authorization': 'Bearer ' + getToken(),
-      'Accept': 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28'
-    };
-    const opts = { method: method || 'GET', headers: headers, cache: 'no-store' };
-    if (payload) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(payload); }
-    const res = await fetch(API + path, opts);
-    let body = null;
-    try { body = await res.json(); } catch (e) {}
-    return { ok: res.ok, status: res.status, body: body };
-  }
-
-  async function testConnection() {
-    if (!getToken()) { pubStatus('مفيش مفتاح محفوظ.', 'err'); return false; }
-    pubStatus('بنجرّب الاتصال بجيت هاب…', 'wait');
-    try {
-      const r = await gh('/repos/' + REPO);
-      if (r.ok) { pubStatus('المفتاح شغال ✓', 'ok'); return true; }
-      pubStatus(apiError(r.status, r.body), 'err');
-      return false;
-    } catch (e) {
-      pubStatus('مش قادرين نوصل لجيت هاب — اتأكدي من النت.', 'err');
-      return false;
-    }
-  }
-
-  async function waitForLive() {
-    const target = JSON.stringify(data);
-    for (let i = 0; i < 14; i++) {
-      await sleep(6000);
-      try {
-        const r = await fetch(LIVE_DATA_URL + '?cb=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) continue;
-        const j = await r.json();
-        if (JSON.stringify(j) === target) return true;
-      } catch (e) {}
-    }
-    return false;
-  }
-
-  async function publishNow() {
-    if (APPS()) { return appsSave(); }
-    if (!getToken()) {
-      const box = $('pubNoToken');
-      if (box) { box.classList.remove('hide'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      pubStatus('محتاجة تحطي مفتاح جيت هاب الأول — الخطوات في الكارت تحت.', 'err');
-      toast('محتاجة مفتاح جيت هاب الأول');
-      return;
-    }
-    const buttons = [$('btnPublish'), $('btnPublishMain')];
-    buttons.forEach(b => { if (b) b.disabled = true; });
-    pubStatus('بنحفظ على جيت هاب…', 'wait');
-    try {
-      const cur = await gh('/repos/' + REPO + '/contents/' + FILE);
-      let sha = null;
-      if (cur.ok) { sha = cur.body && cur.body.sha; }
-      else if (cur.status !== 404) { pubStatus(apiError(cur.status, cur.body), 'err'); return; }
-
-      const payload = {
-        message: 'تحديث بيانات الموقع من الداشبورد',
-        content: b64(JSON.stringify(data, null, 2) + '\n'),
-        branch: 'main'
-      };
-      if (sha) payload.sha = sha;
-
-      const put = await gh('/repos/' + REPO + '/contents/' + FILE, 'PUT', payload);
-      if (!put.ok) { pubStatus(apiError(put.status, put.body), 'err'); return; }
-
-      dirty = false;
-      $('draftPill').style.display = 'none';
-      try { localStorage.removeItem('et-draft'); } catch (e) {}
-      pubStatus('اتحفظ على جيت هاب ✓ — بنستنى الصفحة تتحدث…', 'ok');
-      const live = await waitForLive();
-      if (live) {
-        pubStatus('تم ✓ التعديل ظهر على الموقع. <a href="index.html" target="_blank" rel="noopener">افتحي الصفحة</a>', 'ok', true);
-        toast('التعديل نزل على الموقع');
-      } else {
-        pubStatus('اتحفظ على جيت هاب ✓. الصفحة بتتحدث خلال دقيقة تقريبًا — <a href="index.html" target="_blank" rel="noopener">افتحيها بعد شوية</a>.', 'wait', true);
-        toast('اتحفظ على جيت هاب');
-      }
-    } catch (e) {
-      pubStatus('حصلت مشكلة في الاتصال بجيت هاب. اتأكدي من النت وجرّبي تاني.', 'err');
-    } finally {
-      buttons.forEach(b => { if (b) b.disabled = false; });
-    }
-  }
-
-  /* ---------- saving through the Apps Script host ---------- */
-  function appsButtons(disabled) {
-    ['btnPublish', 'btnPublishMain', 'btnReset'].forEach(id => {
-      const b = $(id);
-      if (b) b.disabled = !!disabled;
-    });
-  }
-  function appsSave() {
-    appsButtons(true);
-    pubStatus('بنحفظ على جوجل…', 'wait');
-    try {
-      google.script.run
-        .withSuccessHandler(async function (res) {
-          dirty = false;
-          const pill = $('draftPill');
-          if (pill) pill.style.display = 'none';
-          try { localStorage.removeItem('et-draft'); } catch (e) {}
-          pubStatus('اتحفظ ✓ — بنستنى الصفحة تتحدث…', 'ok');
-          const live = await waitForLive();
-          if (live) {
-            pubStatus('تم ✓ التعديل ظهر على الموقع. <a href="https://menna7ahmed.github.io/expert-tech-landing/" target="_blank" rel="noopener">افتحي الصفحة</a>', 'ok', true);
-            toast('التعديل نزل على الموقع');
-          } else {
-            pubStatus('اتحفظ في الشيت ✓. الصفحة بتتحدث خلال دقيقة تقريبًا — <a href="https://menna7ahmed.github.io/expert-tech-landing/" target="_blank" rel="noopener">افتحيها بعد شوية</a>.', 'wait', true);
-            toast('اتحفظ في الشيت');
-          }
-          appsButtons(false);
-        })
-        .withFailureHandler(function (err) {
-          appsButtons(false);
-          pubStatus('مش اتحفظ: ' + ((err && err.message) ? err.message : 'جرّبي تاني بعد شوية'), 'err');
-        })
-        .saveData(JSON.stringify(data));
-    } catch (e) {
-      appsButtons(false);
-      pubStatus('حصلت مشكلة غير متوقعة: ' + e.message, 'err');
-    }
-  }
-  function appsLoad() {
-    document.body.classList.add('apps-host');
-    const setup = $('pubNoToken');
-    if (setup) setup.classList.add('hide');
-    const ready = $('pubReady');
-    if (ready) ready.classList.remove('hide');
-    ['btnTestToken', 'btnClearToken'].forEach(id => { const b = $(id); if (b) b.classList.add('hide'); });
-    const dl = $('btnDownload');
-    if (dl) dl.classList.add('hide');
-    const dl2 = $('btnDownload2');
-    if (dl2) dl2.classList.add('hide');
-    $('statusLine').textContent = 'بنجيب البيانات من الشيت…';
-    google.script.run
-      .withSuccessHandler(function (res) {
-        const d = typeof res === 'string' ? JSON.parse(res) : res;
-        if (d) { data = d; renderForm(); }
-        $('statusLine').textContent = 'جاهزة للتعديل';
-        pushPreview();
-      })
-      .withFailureHandler(function (err) {
-        $('statusLine').textContent = 'مش قادرين نقرا الشيت: ' + ((err && err.message) ? err.message : '');
-      })
-      .getData();
-  }
-
-  function refreshTokenUI() {
-    const has = !!getToken();
-    const a = $('pubNoToken'), b = $('pubReady');
-    if (a) a.classList.toggle('hide', has);
-    if (b) b.classList.toggle('hide', !has);
-  }
-
-  const saveTokenBtn = $('btnSaveToken');
-  if (saveTokenBtn) saveTokenBtn.addEventListener('click', async () => {
-    const inp = $('tokenInput');
-    const v = (inp.value || '').trim();
-    if (v.length < 20) { alert('المفتاح قصير أوي — انسخيه كامل من جيت هاب (بيبدأ بـ github_pat_).'); return; }
-    setToken(v);
-    inp.value = '';
-    refreshTokenUI();
-    await testConnection();
-  });
-  const clearTokenBtn = $('btnClearToken');
-  if (clearTokenBtn) clearTokenBtn.addEventListener('click', () => {
-    if (!confirm('هتمسحي المفتاح من الجهاز. هتقدري تضيفيه تاني في أي وقت.')) return;
-    dropToken();
-    refreshTokenUI();
-    pubStatus('المفتاح اتمسح من الجهاز.', 'wait');
-  });
-  const testBtn = $('btnTestToken');
-  if (testBtn) testBtn.addEventListener('click', testConnection);
-  ['btnPublish', 'btnPublishMain'].forEach(id => {
-    const b = $(id);
-    if (b) b.addEventListener('click', publishNow);
-  });
-  const dl2 = $('btnDownload2');
-  if (dl2) dl2.addEventListener('click', () => $('btnDownload').click());
-  refreshTokenUI();
-
   window.ETDashboard = {
     getData: () => clone(data),
     setData: d => { data = clone(d); renderForm(); pushPreview(); saveDraft(); },
     original: () => clone(ORIGINAL),
-    publish: publishNow,
-    testConnection: testConnection,
-    setToken: function (t) { setToken(t); refreshTokenUI(); },
-    clearToken: function () { dropToken(); refreshTokenUI(); },
-    json: function () { return JSON.stringify(data, null, 2) + '\n'; }
+    json: () => JSON.stringify(data, null, 2) + '\n'
   };
 
-  /* ---------- boot ---------- */
   renderForm();
   $('frame').addEventListener('load', () => { pushPreview(); });
-  if (APPS()) { appsLoad(); return; }
   fetch('data.json', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(d => {
@@ -751,7 +474,7 @@ iframe{width:100%;height:100%;border:0;border-radius:12px;background:#05081a;tra
       pushPreview();
     })
     .catch(() => {
-      $('statusLine').textContent = 'مقدرتش أقرا data.json — شغالة على النسخة الأصلية';
+      $('statusLine').textContent = 'مقرتش أقرا data.json — شغالة على النسخة الأصلية';
       pushPreview();
     });
 })();
