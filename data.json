@@ -24,28 +24,21 @@
     "facebook": "فيسبوك"
   },
   "courses": {
-    "heading": "كورساتنا",
-    "note": "",
     "items": [
       {
-        "title": "Computer Skills",
-        "icon": "computer"
+        "title": "Computer Skills"
       },
       {
-        "title": "Excel Basic",
-        "icon": "table"
+        "title": "Excel Basic"
       },
       {
-        "title": "Excel Advanced",
-        "icon": "gauge"
+        "title": "Excel Advanced"
       },
       {
-        "title": "Data Analysis (Excel / Power BI / Python)",
-        "icon": "chart"
+        "title": "Data Analysis (Excel / Power BI / Python)"
       },
       {
-        "title": "Marketing",
-        "icon": "megaphone"
+        "title": "Marketing"
       }
     ]
   },
